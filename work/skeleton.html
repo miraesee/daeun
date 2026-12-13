@@ -8,7 +8,7 @@
 /* =====================================================================
    통합과학2 기말고사 대비 문제 — 문항 데이터
    ---------------------------------------------------------------------
-   ■ 범위별 창에서는 아래 QUESTIONS 배열과 CORE_IDS 목록에만 손을 댑니다.
+   ■ 범위별 창에서는 아래 QUESTIONS 배열과 CORE_IDS·REVISED·GROUPS 목록에만 손을 댑니다.
      이 파일의 나머지 코드(뼈대)는 고치지 않습니다.
    ■ QUESTIONS가 비어 있으면 화면에 '견본 문항'이 대신 보입니다.
      문항을 하나라도 넣으면 견본은 저절로 사라집니다.
@@ -27,18 +27,33 @@
                  { kind: "table", head: ["…"], rows: [["…"]], caption: "" }
                  { kind: "svg",   svg: "<svg viewBox='…'>…</svg>", caption: "" }
      concept     핵심 개념 한두 문장
+     group       개념 묶음 이름(GROUPS에 있는 이름). 이 칸이 있으면 '새 형식' 문항입니다.
+     strong      (선택) 오답 정리 '개념 튼튼'에 쓸 옳은 문장 배열. 자료를 봐야 뜻이 통하는
+                 보기·선지가 있는 문항에 씁니다.
      ─ 객관식(개념 이해·자료 해석·실험 탐구)
-     choices     선지 5개 / answer 1~5 / explanation 정답 해설
-     wrong       { 선지 번호: "오답 해설" } — 정답을 뺀 4개
+     choices     선지 5개 / answer 1~5
+     fix         { 선지 번호: "옳은 설명" } — 틀린 문장 선지마다(새 형식)
+     miss        { 선지 번호: "틀린 곳" } — 짝짓기·고르기 선지일 때 fix 대신(새 형식)
+     explanation 풀이(새 형식은 자료를 읽어야 풀 수 있을 때만)
+     wrong       { 선지 번호: "오답 해설" } — 예전 형식(group이 없는 문항)만
      ─ 합답형
-     bogi        [{ text: "ㄱ. …", ok: true|false, why: "…" }, …] — 3개
+     bogi        [{ text: "ㄱ. …", ok: true|false, fix: "옳은 설명" }, …] — 3개
+                 fix는 ok가 false인 보기에만 씁니다. (예전 형식은 why)
      choices     ㄱ / ㄴ / ㄷ / ㄱ, ㄴ / ㄱ, ㄷ / ㄴ, ㄷ / ㄱ, ㄴ, ㄷ 중 5개를 이 순서대로
      answer      ok가 true인 보기들과 같은 선지 번호 / explanation(선택)
      ─ 서술형(C·D)
      modelAnswer 모범 답안 / points 채점 요소 배열
      ─ 핵심 문항
      CORE_IDS    핵심 문항 id 목록(범위마다 15문항 안팎). 시작 화면에서
-                 [핵심 문항]을 고르면 이 문항만 풉니다.
+                 [핵심 문항]을 고르면 이 문항만, [추가 문항]을 고르면 나머지만 풉니다.
+     ─ 고친 문항
+     REVISED     { id: "고친 날짜" }. 문항을 고치면 적습니다. 학생 기기에 남은
+                 그 문항의 예전 기록(오답 정리, 틀린 횟수)이 한 번 지워집니다.
+     ─ 개념 묶음
+     GROUPS      { "묶음 이름": { part, section, table, common, tips } }
+                 정답 확인 뒤 '한눈에 정리'와 '이런 문제는 이렇게 풉니다',
+                 오답 정리의 개념별 정리에 쓰입니다.
+     ─ 강조 색: 빨강 <b class="r">…</b>, 파랑 <b class="b">…</b>
    ===================================================================== */
 const SUBJECT_TITLE = "통합과학2 문제 풀이";
 const SUBJECT_KICKER = "비상교육 통합과학2 · 기말고사 대비";
@@ -57,13 +72,36 @@ const QUESTIONS = [
 
 /* ───────── 범위별 창에서 이 안에 문항을 넣습니다 ───────── */
 
+
 ];
 
 /* 핵심 문항 id — 시작 화면에서 [핵심 문항]을 고르면 여기 적힌 문항만 풉니다.
    범위마다 15문항 안팎을 적습니다. 비어 있으면 [핵심 문항] 버튼이 보이지 않습니다. */
 const CORE_IDS = [
-
 ];
+
+/* 고친 문항 — 이미 학생이 푼 문항을 고치면 id와 고친 날짜를 적습니다.
+   학생 기기에 남은 그 문항의 예전 기록(오답 정리, 틀린 횟수)은 한 번 지워지고,
+   고친 뒤에 푼 기록부터 다시 쌓입니다. 같은 문항을 또 고치면 날짜만 바꿉니다. */
+const REVISED = {
+};
+
+/* 개념 묶음 — 문항의 group에 적는 이름과 그 묶음의 정리입니다.
+   정답 확인 뒤 '한눈에 정리'(접어 둠)와 '이런 문제는 이렇게 풉니다'로,
+   오답 정리에서는 틀린 문제가 있는 묶음마다 '개념 튼튼'과 함께 나옵니다.
+   범위마다 아래 표시 줄 사이에 넣습니다. 묶음 이름은 바꾸지 않습니다. */
+const GROUPS = {
+
+/* ───────── A 묶음 ───────── */
+
+/* ───────── B 묶음 ───────── */
+
+/* ───────── C 묶음 ───────── */
+
+/* ───────── D 묶음 ───────── */
+
+
+};
 </script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
@@ -82,7 +120,7 @@ const CORE_IDS = [
   .wrap{max-width:820px;margin:0 auto;padding:18px 16px 56px}
   .hidden{display:none !important}
   .nw{white-space:nowrap}
-  .print-only{display:none}
+  .print-only{display:none !important}
 
   /* 시작 화면 */
   .start{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 24px;margin-top:5vh}
@@ -108,7 +146,8 @@ const CORE_IDS = [
   .banner.info{background:#f1eee6;color:var(--sub)}
 
   /* 문제 화면 상단 */
-  .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px}
+  .top-btns{display:flex;gap:6px;margin-left:auto}
   .top .title{font-weight:700;font-size:.95rem;color:var(--sub)}
   .btn-ghost{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 12px;font-size:.88rem;cursor:pointer;white-space:nowrap}
   .progress{display:flex;align-items:center;gap:12px;margin:12px 0 14px}
@@ -119,7 +158,12 @@ const CORE_IDS = [
 
   /* 문제 카드 */
   .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px}
-  .qnum{font-weight:800;color:var(--accent);font-size:.95rem;margin-bottom:4px}
+  .qnum{font-weight:800;color:var(--accent);font-size:.95rem;margin-bottom:6px;display:flex;align-items:center;gap:4px;min-height:30px}
+  .num{position:relative;display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 3px;color:var(--ink);font-size:1.05rem}
+  .num.ok::after{content:"";position:absolute;inset:0;border:3px solid #d1302b;border-radius:50%}
+  .num.no svg{position:absolute;left:50%;top:-8px;width:38px;height:38px;transform:translateX(-50%)}
+  .r{color:#d1302b;font-weight:800}
+  .b{color:#1f5fbf;font-weight:800}
   .qtext{font-size:1.1rem;font-weight:600;margin:0 0 14px}
   .qtext u, .mat u, .choice u{text-decoration-thickness:2px;text-underline-offset:3px}
 
@@ -130,10 +174,22 @@ const CORE_IDS = [
   .mat-list p, .mat-bogi p{display:flex;gap:8px;padding:3px 0}
   .mat .lbl{flex:0 0 auto;font-weight:700}
   .mat-bogi{position:relative;padding-top:20px;margin-top:10px}
+  .mat-bogi.graded{display:flex;flex-direction:column;gap:6px}
+  .bi{display:flex;gap:8px;align-items:flex-start;padding:4px 10px;border:1.5px solid transparent;border-radius:10px}
+  .bi .lbl{flex:0 0 auto;font-weight:700}
+  .bi .body{flex:1}
+  .bi.x{border-color:var(--no);background:var(--no-soft)}
+  .ox{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;font-weight:900;font-size:.95rem;flex:0 0 auto;margin-top:2px;color:#fff}
+  .ox.o{background:var(--ok)}
+  .ox.x{background:var(--no)}
+  .fixline{display:block;margin-top:4px;padding-top:4px;border-top:1px dashed #e7b9b3}
+  .fixline > b:first-child{color:var(--ok);margin-right:4px}
+  .fixline > b.why:first-child{color:var(--no)}
   .bogi-tag{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:#fff;border:1px solid var(--line);border-radius:999px;padding:0 12px;font-size:.85rem;font-weight:700}
   .tbl-wrap{overflow-x:auto}
   .mat table{border-collapse:collapse;width:100%;font-size:.93rem;background:#fff}
   .mat th, .mat td{border:1px solid var(--line);padding:6px 10px;text-align:center;vertical-align:middle}
+  .mat th, .mat td, .sum th, .sum td{overflow-wrap:break-word}
   .mat th{background:#f1eee6;font-weight:700}
   .mat .cap, .mat figcaption{color:var(--sub);font-size:.85rem;text-align:center;margin-top:6px}
   .mat-svg{margin:0 0 16px;padding:10px;overflow-x:auto}
@@ -144,16 +200,20 @@ const CORE_IDS = [
   .choice{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer;transition:border-color .12s, background .12s}
   .choice:hover:not(:disabled){border-color:#b9c4d6}
   .choice .no{flex:0 0 auto;font-weight:800;color:var(--sub);font-size:1.05rem;line-height:1.6}
-  .choice[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
-  .choice[aria-pressed="true"] .no{color:var(--accent)}
+  .choice[aria-pressed="true"]:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+  .choice[aria-pressed="true"]:not(:disabled) .no{color:var(--accent)}
+  .choice .cbody{flex:1}
+  .choices.row{flex-direction:row;flex-wrap:wrap}
+  .choices.row .choice{width:auto;flex:1 1 auto;justify-content:center;white-space:nowrap;padding:9px 12px}
+  .choices.row .choice .cbody{flex:0 0 auto}
   .choice:disabled{cursor:default;color:var(--ink)}
   .choice.correct{border-color:var(--ok);background:var(--ok-soft)}
   .choice.correct .no{color:var(--ok)}
-  .choice.miss{border-color:var(--no);background:var(--no-soft)}
-  .choice.miss .no{color:var(--no)}
+  .choice.x{border-color:var(--no);background:var(--no-soft)}
+  .choice.x .no{color:var(--no)}
   .choice .mark{margin-left:auto;flex:0 0 auto;font-size:.8rem;font-weight:700;padding-left:8px;line-height:1.9}
   .choice.correct .mark{color:var(--ok)}
-  .choice.miss .mark{color:var(--no)}
+  .choice.ans .mark{color:var(--no)}
 
   /* 서술형 */
   .essay-label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px}
@@ -170,6 +230,28 @@ const CORE_IDS = [
   .result{border-radius:12px;padding:12px 14px;font-weight:800;font-size:1.05rem}
   .result.ok{background:var(--ok-soft);color:var(--ok)}
   .result.no{background:var(--no-soft);color:var(--no)}
+  .result .mine{font-weight:600;margin-left:8px}
+  .expl{margin:10px 2px 0;color:#2f3741}
+  .expl > b:first-child{color:var(--accent);margin-right:6px}
+  details.sum{margin-top:14px;background:var(--accent-soft);border-radius:12px;padding:12px 14px}
+  details.sum > summary{cursor:pointer;list-style:none;font-weight:800;color:var(--accent);display:flex;align-items:center;gap:8px}
+  details.sum > summary::-webkit-details-marker{display:none}
+  details.sum > summary .tgl{margin-left:auto;font-size:.8rem;background:#fff;border:1px solid #c9d3e3;border-radius:999px;padding:2px 10px;white-space:nowrap}
+  details.sum[open] > summary .tgl::after{content:"접기"}
+  details.sum:not([open]) > summary .tgl::after{content:"펼치기"}
+  details.sum[open] > summary{margin-bottom:8px}
+  section.sum{margin-top:10px;background:var(--accent-soft);border-radius:12px;padding:10px 12px}
+  section.sum > h3{margin:0 0 6px;font-size:.95rem;color:var(--accent)}
+  .sum table{border-collapse:collapse;width:100%;background:#fff;font-size:.93rem}
+  .sum th, .sum td{border:1px solid var(--line);padding:5px 9px;text-align:center;vertical-align:middle}
+  .sum th{background:#f1eee6}
+  .sum td:first-child{font-weight:700}
+  .common{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+  .common li{background:#fff;border-radius:10px;padding:8px 12px}
+  .common .k{display:block}
+  .tip{margin-top:12px;border:1.5px dashed #b9c4d6;border-radius:12px;padding:12px 14px}
+  .tip h3{margin:0 0 6px;font-size:.95rem;color:var(--accent)}
+  .tip ol{margin:0;padding-left:1.3em}
   .meta{margin:10px 2px 4px;font-size:.85rem;color:var(--sub)}
   .meta b{color:var(--ink);font-weight:700}
   .fb{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
@@ -281,6 +363,15 @@ const CORE_IDS = [
   .mine-ans{color:var(--no);font-weight:700}
   .right-ans{color:var(--ok);font-weight:700}
   .mytext{white-space:normal;background:#fbfaf7;border-radius:8px;padding:6px 10px}
+  .note-title{margin:0 0 8px;font-size:1.12rem}
+  .note h3.sub{margin:6px 0 6px;font-size:.95rem;color:var(--accent)}
+  .strong{margin:0;padding:8px 12px 8px 28px;background:var(--warn-soft);border-radius:10px;display:flex;flex-direction:column;gap:4px}
+  .print-head{border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:8px}
+  .print-head .ph-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+  .print-head .ph-top b{font-size:15pt}
+  .print-head .ph-top span{font-size:9pt;color:var(--sub);text-align:right}
+  .print-who{display:flex;gap:18px;font-size:9.5pt;margin:6px 0 0}
+  .print-who span{display:inline-block;min-width:90px;border-bottom:1px solid var(--ink)}
 
   @media (max-width:480px){
     .wrap{padding:12px 10px 48px}
@@ -291,13 +382,21 @@ const CORE_IDS = [
     .tabs button{font-size:.9rem}
     .mat-svg svg{min-width:440px}
   }
+  @page{size:A4;margin:14mm 13mm 16mm}
+  @media screen and (max-width:480px){
+    .mat-svg::after{content:"← 옆으로 밀면 그림이 더 있습니다 →";display:block;position:sticky;left:0;margin-top:6px;text-align:center;font-size:.8rem;font-weight:700;color:var(--accent)}
+  }
   @media print{
-    body{background:#fff;font-size:12pt}
+    body{background:#fff;font-size:10.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .wrap{max-width:none;padding:0}
     #startView, #quizView, .no-print{display:none !important}
-    .print-only{display:block}
+    .print-only{display:block !important}
+    span.print-only{display:inline !important}
     .panel{border:0;padding:0}
-    .note{break-inside:avoid;page-break-inside:avoid}
+    .ncount{margin:0 0 4px;background:#f4f2ec;border-radius:8px;padding:5px 10px;font-size:9.5pt;color:var(--ink)}
+    .note{border-color:#d9d3c6;padding:10px 12px;margin-top:10px}
+    .note-head, .note-title, .note h3{break-after:avoid;page-break-after:avoid}
+    .strong, .sum, .tip{break-inside:avoid;page-break-inside:avoid}
     .mat{background:#fff}
   }
 </style>
@@ -336,7 +435,10 @@ const CORE_IDS = [
   <section id="quizView" class="hidden">
     <div class="top">
       <div class="title" id="rangeTitle"></div>
-      <button type="button" class="btn-ghost" id="homeBtn">처음으로</button>
+      <div class="top-btns">
+        <button type="button" class="btn-ghost hidden" id="partialBtn">지금까지 오답 보기</button>
+        <button type="button" class="btn-ghost" id="homeBtn">처음으로</button>
+      </div>
     </div>
     <div class="progress">
       <div class="count" id="progressText">1 / 1</div>
@@ -364,7 +466,10 @@ const CORE_IDS = [
   <section id="resultView" class="hidden">
     <div class="top no-print">
       <div class="title" id="resultTitle"></div>
-      <button type="button" class="btn-ghost" id="homeBtn2">처음으로</button>
+      <div class="top-btns">
+        <button type="button" class="btn-ghost hidden" id="resumeBtn">이어서 풀기</button>
+        <button type="button" class="btn-ghost" id="homeBtn2">처음으로</button>
+      </div>
     </div>
     <div class="tabs no-print" id="resultTabs"></div>
     <div class="panel" id="resultBody"></div>
@@ -523,7 +628,9 @@ const SAMPLE_QUESTIONS = [
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fmt = (s) => String(s == null ? "" : s).replace(/\n/g, "<br>")
-    .replace(/&lt;보기&gt;/g, '<span class="nw">&lt;보기&gt;</span>');
+    .replace(/&lt;보기&gt;/g, '<span class="nw">&lt;보기&gt;</span>')
+    .replace(/\((?:\+|−|-)\)극/g, '<span class="nw">$&</span>')
+    .replace(/\([가나다라마바사]\)/g, '<span class="nw">$&</span>');
   const plain = (s) => String(s == null ? "" : s).replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
   const teacherOf = (q) => String(q.part || "").charAt(0);
   const isEssay = (q) => q.type === "서술형";
@@ -541,6 +648,14 @@ const SAMPLE_QUESTIONS = [
   const CORE_LIST = (!USING_SAMPLE && typeof CORE_IDS !== "undefined" && Array.isArray(CORE_IDS)) ? CORE_IDS : [];
   const CORE = new Set(CORE_LIST);
   const isCore = (q) => CORE.has(q.id);
+  const REV = (!USING_SAMPLE && typeof REVISED !== "undefined" && REVISED && typeof REVISED === "object" && !Array.isArray(REVISED)) ? REVISED : {};
+  const GROUP_DEF = (!USING_SAMPLE && typeof GROUPS !== "undefined" && GROUPS && typeof GROUPS === "object" && !Array.isArray(GROUPS)) ? GROUPS : {};
+  const GROUP_KEYS = Object.keys(GROUP_DEF);
+  const isNew = (q) => !!(q && q.group && GROUP_DEF[q.group]);           // 새 형식(개념 묶음이 있는) 문항
+  const gkey = (q) => (isNew(q) ? "g:" + q.group : "s:" + q.part + "|" + q.section); // 묶음이 없으면 소단원으로 묶습니다
+  const isNeg = (q) => /옳지\s*않은/.test(plain(q.question));
+  const hasMiss = (q) => !!(q.miss && Object.keys(q.miss).length);
+  const CHECK_SVG = '<svg viewBox="0 0 40 40" aria-label="틀림"><path d="M6 20 L16 32 L36 4" fill="none" stroke="#d1302b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   /* ── 문항 점검 ── */
   function checkMaterial(m, tag, warn) {
@@ -584,6 +699,13 @@ const SAMPLE_QUESTIONS = [
       if (!TYPES.includes(q.type)) warn(tag, `type을 확인하세요: ${q.type}`);
       if (!q.question) warn(tag, "question이 없습니다");
       if (!q.concept) warn(tag, "concept(핵심 개념)이 없습니다");
+      if (q.group != null) {
+        const g = GROUP_DEF[q.group];
+        if (!g) warn(tag, `group "${q.group}"이 GROUPS에 없습니다`);
+        else if (g.part !== q.part) warn(tag, `group "${q.group}"의 part(${g.part})와 문항의 part가 다릅니다`);
+      }
+      const NEW = isNew(q);
+      if (q.strong != null && (!Array.isArray(q.strong) || !q.strong.length || q.strong.some((t) => typeof t !== "string" || !t.trim()))) warn(tag, 'strong은 ["옳은 문장", …] 형식입니다');
       checkMaterial(q.material, tag, warn);
       if (isEssay(q)) {
         if (!q.modelAnswer) warn(tag, "modelAnswer(모범 답안)가 없습니다");
@@ -599,8 +721,12 @@ const SAMPLE_QUESTIONS = [
         q.bogi.forEach((b, k) => {
           if (bogiLetter(b) !== LETTERS[k]) warn(tag, `보기 ${k + 1}번째는 "${LETTERS[k]}. "으로 시작해야 합니다`);
           if (typeof b.ok !== "boolean") warn(tag, `보기 ${LETTERS[k]}의 ok는 true 또는 false입니다`);
-          if (!b.why) warn(tag, `보기 ${LETTERS[k]}의 why(해설)가 없습니다`);
+          if (NEW) {
+            if (b.ok === false && !b.fix) warn(tag, `틀린 보기 ${LETTERS[k]}의 fix(옳은 설명)가 없습니다`);
+            if (b.ok === true && b.fix) warn(tag, `옳은 보기 ${LETTERS[k]}에는 fix를 쓰지 않습니다`);
+          } else if (!b.why) warn(tag, `보기 ${LETTERS[k]}의 why(해설)가 없습니다`);
         });
+        if (q.fix || q.miss) warn(tag, "합답형에는 문항의 fix·miss를 쓰지 않습니다(보기마다 fix를 씁니다)");
         if (q.wrong) warn(tag, "합답형에는 wrong을 쓰지 않습니다(보기별 why를 씁니다)");
         if (fiveOk) {
           const keys = q.choices.map((c) => LETTERS.filter((l) => setOf(c).has(l)).join(", "));
@@ -611,6 +737,22 @@ const SAMPLE_QUESTIONS = [
           const hits = q.choices.map((c, k) => (sameSet(setOf(c), C) ? k + 1 : 0)).filter(Boolean);
           if (hits.length !== 1) warn(tag, "보기의 ok와 맞는 선지가 정확히 하나여야 합니다");
           else if (hits[0] !== q.answer) warn(tag, `보기의 ok로 보면 정답은 ${CIRCLED[hits[0] - 1]}인데 answer가 ${q.answer}입니다`);
+        }
+      } else if (NEW) {
+        const fx = q.fix || {}, ms = q.miss || {};
+        if (q.fix && hasMiss(q)) warn(tag, "fix와 miss는 한 문항에 함께 쓰지 않습니다");
+        Object.keys(fx).concat(Object.keys(ms)).forEach((k) => { if (!/^[1-5]$/.test(k)) warn(tag, `fix·miss의 번호는 1~5입니다: ${k}`); });
+        for (let n = 1; n <= 5; n++) {
+          if (hasMiss(q)) {
+            if (n === q.answer) { if (ms[n]) warn(tag, "정답 선지에는 miss를 쓰지 않습니다"); }
+            else if (!ms[n]) warn(tag, `틀린 곳(miss)이 빠졌습니다: ${n}번`);
+          } else if (isNeg(q)) {
+            if (n === q.answer) { if (!fx[n]) warn(tag, `'옳지 않은 것은?' 문항은 정답 선지 ${n}번에 fix(옳은 설명)를 씁니다`); }
+            else if (fx[n]) warn(tag, `옳은 선지 ${n}번에는 fix를 쓰지 않습니다`);
+          } else {
+            if (n === q.answer) { if (fx[n]) warn(tag, "정답 선지에는 fix를 쓰지 않습니다"); }
+            else if (!fx[n]) warn(tag, `옳은 설명(fix)이 빠졌습니다: ${n}번`);
+          }
         }
       } else {
         if (!q.explanation) warn(tag, "explanation(정답 해설)이 없습니다");
@@ -626,9 +768,30 @@ const SAMPLE_QUESTIONS = [
       if (seen.has(id)) W.push(`[문항 점검] CORE_IDS: id가 겹칩니다: ${id}`);
       seen.add(id);
     });
+    Object.keys(REV).forEach((id) => {
+      if (!BY_ID.has(id)) W.push(`[문항 점검] REVISED: QUESTIONS에 없는 id입니다: ${id}`);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(REV[id]))) W.push(`[문항 점검] REVISED: ${id}의 날짜는 "2026-12-14"처럼 씁니다`);
+    });
     return W;
   }
-  const WARNINGS = validate(DATA).concat(validateCore());
+  function validateGroups() {
+    const W = [];
+    const warn = (tag, msg) => W.push(`[문항 점검] ${tag}: ${msg}`);
+    if (typeof GROUPS !== "undefined" && (!GROUPS || typeof GROUPS !== "object" || Array.isArray(GROUPS))) W.push("[문항 점검] GROUPS는 { \"묶음 이름\": { … } } 형식입니다");
+    GROUP_KEYS.forEach((k) => {
+      const g = GROUP_DEF[k], tag = `GROUPS "${k}"`;
+      if (!g || typeof g !== "object") { warn(tag, "묶음 형식이 아닙니다"); return; }
+      if (!PART_ORDER.includes(g.part)) warn(tag, "part는 A1·A2·A3·B·C·D 중 하나입니다");
+      if (!g.section) warn(tag, "section(소단원 이름)이 없습니다");
+      if (g.table != null) checkMaterial(Object.assign({ kind: "table" }, g.table), tag, warn);
+      if (g.common != null && (!Array.isArray(g.common) || g.common.some((c) => !c || !c.title || !c.text))) warn(tag, "common은 [{ title: \"…\", text: \"…\" }] 형식입니다");
+      if (!g.table && !(g.common && g.common.length)) warn(tag, "table과 common 중 하나는 있어야 합니다");
+      if (!Array.isArray(g.tips) || !g.tips.length) warn(tag, "tips(이런 문제는 이렇게 풉니다)가 없습니다");
+      if (!DATA.some((q) => q.group === k)) warn(tag, "이 묶음을 쓰는 문항이 없습니다");
+    });
+    return W;
+  }
+  const WARNINGS = validate(DATA).concat(validateCore(), validateGroups());
   WARNINGS.forEach((w) => console.warn(w));
   (function summary() {
     const rows = {};
@@ -641,7 +804,7 @@ const SAMPLE_QUESTIONS = [
       if (q.answer >= 1 && q.answer <= 5) r[CIRCLED[q.answer - 1]]++;
       if (r[q.type] != null) r[q.type]++;
     });
-    console.info(`[문항 점검] ${USING_SAMPLE ? "견본 문항" : "문항"} ${DATA.length}개 · 핵심 ${CORE.size}개 · 경고 ${WARNINGS.length}개`);
+    console.info(`[문항 점검] ${USING_SAMPLE ? "견본 문항" : "문항"} ${DATA.length}개 · 핵심 ${CORE.size}개 · 고친 문항 ${Object.keys(REV).length}개 · 개념 묶음 ${GROUP_KEYS.length}개(새 형식 문항 ${DATA.filter(isNew).length}개) · 경고 ${WARNINGS.length}개`);
     if (console.table) console.table(PART_ORDER.filter((p) => rows[p]).map((p) => rows[p]));
   })();
 
@@ -656,11 +819,21 @@ const SAMPLE_QUESTIONS = [
   }
   function saveStore(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); return true; } catch (e) { return false; } }
   function clearStore() { try { localStorage.removeItem(KEY); } catch (e) { /* 무시 */ } }
+  (function dropRevised() {
+    if (!STORE_OK || !Object.keys(REV).length) return;
+    const S = loadStore();
+    let changed = false;
+    Object.keys(REV).forEach((id) => {
+      const r = S.q[id];
+      if (r && r.rev !== String(REV[id])) { delete S.q[id]; changed = true; }
+    });
+    if (changed) saveStore(S);
+  })();
 
   /* ── 상태 ── */
   const state = {
     range: null, order: "seq", qset: "core",
-    set: [], pos: 0, log: [], label: "", saved: false, redo: false,
+    set: [], pos: 0, log: [], label: "", saved: false, redo: false, partial: false,
     tab: "now", nf: { scope: "now", hideFixed: false, teacher: "all" }
   };
   const cur = () => state.set[state.pos];
@@ -683,15 +856,6 @@ const SAMPLE_QUESTIONS = [
   function countText(qs) {
     const e = qs.filter(isEssay).length, o = qs.length - e;
     return [o ? `객관식 ${o}문항` : "", e ? `서술형 ${e}문항` : ""].filter(Boolean).join(" · ");
-  }
-  function misjudged(q, sel) {
-    if (!isHap(q) || !(sel >= 1 && sel <= 5)) return [];
-    const S = setOf(q.choices[sel - 1]);
-    return q.bogi.map((b) => {
-      const L = bogiLetter(b), picked = S.has(L);
-      if (picked === b.ok) return null;
-      return { L, b, note: picked ? `${L}을 옳다고 판단했지만 틀린 보기입니다.` : `${L}은 옳은 보기인데 고르지 않았습니다.` };
-    }).filter(Boolean);
   }
 
   /* ── 시작 화면 ── */
@@ -724,12 +888,14 @@ const SAMPLE_QUESTIONS = [
     $("#startNotes").innerHTML = notes;
   }
   function renderQset() {
-    const pool = poolOf(state.range), core = pool.filter(isCore);
+    const pool = poolOf(state.range), core = pool.filter(isCore), extra = pool.filter((q) => !isCore(q));
     $("#qsetField").classList.toggle("hidden", !CORE.size);
     if (!CORE.size) return;
-    if (!core.length) state.qset = "all";
+    if (state.qset === "core" && !core.length) state.qset = "all";
+    if (state.qset === "extra" && !extra.length) state.qset = core.length ? "core" : "all";
     const opts = [
       { key: "core", label: "핵심 문항", count: core.length ? countText(core) : "이 범위에는 핵심 문항이 없습니다", off: !core.length },
+      { key: "extra", label: "추가 문항", count: extra.length ? countText(extra) : "이 범위에는 추가 문항이 아직 없습니다", off: !extra.length || !core.length },
       { key: "all", label: "전체 문항", count: countText(pool), off: false }
     ];
     $("#qsetOpts").innerHTML = opts.map((o) =>
@@ -755,10 +921,12 @@ const SAMPLE_QUESTIONS = [
   $("#startBtn").addEventListener("click", () => {
     let set = poolOf(state.range);
     const coreOnly = CORE.size > 0 && state.qset === "core" && set.some(isCore);
+    const extraOnly = CORE.size > 0 && state.qset === "extra" && set.some(isCore) && set.some((q) => !isCore(q));
     if (coreOnly) set = set.filter(isCore);
+    else if (extraOnly) set = set.filter((q) => !isCore(q));
     if (!set.length) return;
     if (state.order === "shuffle") set = shuffle(set);
-    startRun(set, rangeLabel(state.range) + (coreOnly ? " · 핵심 문항" : ""), false);
+    startRun(set, rangeLabel(state.range) + (coreOnly ? " · 핵심 문항" : extraOnly ? " · 추가 문항" : ""), false);
   });
   $("#notesBtn").addEventListener("click", () => {
     if (!state.saved) state.nf.scope = "all";
@@ -772,12 +940,13 @@ const SAMPLE_QUESTIONS = [
     state.label = label;
     state.redo = redo;
     state.saved = false;
+    state.partial = false;
     state.nf.scope = "now";
     $("#rangeTitle").textContent = label;
     show("quiz");
     render();
   }
-  function goHome() { renderStart(); show("start"); }
+  function goHome() { state.partial = false; renderStart(); show("start"); }
 
   let homeArm = 0;
   $("#homeBtn").addEventListener("click", () => {
@@ -791,7 +960,32 @@ const SAMPLE_QUESTIONS = [
     clearTimeout(homeArm); homeArm = 0; btn.textContent = "처음으로";
     goHome();
   });
-  $("#homeBtn2").addEventListener("click", goHome);
+  let home2Arm = 0;
+  $("#homeBtn2").addEventListener("click", () => {
+    const btn = $("#homeBtn2");
+    if (state.partial && !home2Arm) {
+      btn.textContent = "한 번 더 누르면 처음으로";
+      home2Arm = setTimeout(() => { home2Arm = 0; btn.textContent = "처음으로"; }, 3000);
+      return;
+    }
+    clearTimeout(home2Arm); home2Arm = 0; btn.textContent = "처음으로";
+    goHome();
+  });
+
+  /* ── 지금까지 오답 보기: 다 풀기 전에도 정답 확인한 문제 중 틀린 문제를 오답 정리로 봅니다(기록은 남기지 않음) ── */
+  $("#partialBtn").addEventListener("click", () => {
+    if (state.saved || !state.set.some((q, i) => done(q, state.log[i]))) return;
+    state.partial = true;
+    state.nf.scope = "now";
+    state.tab = "notes";
+    show("result");
+    renderResult();
+  });
+  $("#resumeBtn").addEventListener("click", () => {
+    state.partial = false;
+    show("quiz");
+    render();
+  });
 
   /* ── 자료 그리기 ── */
   let svgSeq = 0;
@@ -819,14 +1013,38 @@ const SAMPLE_QUESTIONS = [
     return "";
   }
   const renderMaterial = (m) => (m == null ? "" : (Array.isArray(m) ? m : [m]).map(renderOne).join(""));
-  const bogiBox = (q) => `<div class="mat mat-bogi"><span class="bogi-tag">보기</span>${q.bogi.map((b) => `<p><span class="lbl">${bogiLetter(b)}.</span><span>${fmt(bogiBody(b))}</span></p>`).join("")}</div>`;
-  function bogiReview(q, sel) {
-    const mis = new Map(misjudged(q, sel).map((m) => [m.L, m.note]));
-    return `<ul class="bogi-review">${q.bogi.map((b) => {
-      const L = bogiLetter(b), note = mis.get(L);
-      return `<li class="${note ? "mis" : ""}"><div><span class="bj ${b.ok ? "t" : "f"}">${b.ok ? "옳음" : "틀림"}</span><b>${L}.</b> ${fmt(bogiBody(b))}</div>` +
-        (note ? `<div class="mis-note">▲ ${note}</div>` : "") + `<p>${fmt(b.why)}</p></li>`;
-    }).join("")}</ul>`;
+  /* 보기: 정답을 확인하면 그 자리에서 O/X를 붙이고, 틀린 보기는 빨간 상자 + 옳은 설명 */
+  function bogiBox(q, st) {
+    const graded = !!(st && st.checked);
+    return `<div class="mat mat-bogi${graded ? " graded" : ""}"><span class="bogi-tag">보기</span>${q.bogi.map((b) => {
+      const L = bogiLetter(b);
+      if (!graded) return `<p><span class="lbl">${L}.</span><span>${fmt(bogiBody(b))}</span></p>`;
+      const line = b.ok ? "" : b.fix ? `<span class="fixline"><b>옳은 설명:</b>${fmt(b.fix)}</span>`
+        : b.why ? `<span class="fixline"><b class="why">해설:</b>${fmt(b.why)}</span>` : "";
+      return `<div class="bi${b.ok ? "" : " x"}"><span class="ox ${b.ok ? "o" : "x"}">${b.ok ? "O" : "X"}</span><span class="lbl">${L}.</span><span class="body">${fmt(bogiBody(b))}${line}</span></div>`;
+    }).join("")}</div>`;
+  }
+  /* 개념 묶음 정리 */
+  function groupBody(g) {
+    let h = "";
+    if (g.table) {
+      const head = (g.table.head || []).map((x) => `<th>${fmt(x)}</th>`).join("");
+      const rows = (g.table.rows || []).map((r) => `<tr>${(r || []).map((c) => `<td>${fmt(c)}</td>`).join("")}</tr>`).join("");
+      h += `<div class="tbl-wrap"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+    }
+    if (g.common && g.common.length) h += `<ul class="common">${g.common.map((c) => `<li><b class="k">${fmt(c.title)}</b>${fmt(c.text)}</li>`).join("")}</ul>`;
+    return h;
+  }
+  const tipsBox = (g) => (g && g.tips && g.tips.length ? `<section class="tip"><h3>이런 문제는 이렇게 풉니다</h3><ol>${g.tips.map((t) => `<li>${fmt(t)}</li>`).join("")}</ol></section>` : "");
+  function summaryBlock(name) {
+    const g = GROUP_DEF[name]; if (!g) return "";
+    const body = groupBody(g);
+    return (body ? `<details class="sum"><summary>한눈에 정리: ${esc(name)}<span class="tgl"></span></summary>${body}</details>` : "") + tipsBox(g);
+  }
+  function qnumHtml(q, st, i) {
+    const graded = isEssay(q) ? st.self != null : st.checked;
+    const mk = !graded ? "" : isRight(q, st) ? " ok" : " no";
+    return `문제 <span class="num${mk}">${i + 1}${mk === " no" ? CHECK_SVG : ""}</span>${isEssay(q) ? " · 서술형" : ""}`;
   }
   const conceptBox = (q) => `<section class="concept"><h3>핵심 개념</h3><p>${fmt(q.concept)}</p></section>`;
   const metaLine = (q) => `<div class="meta"><b>${esc(q.part)}</b> ${esc(PART_NAMES[q.part] || "")} · <b>${esc(q.section)}</b> · ${esc(q.type)}</div>`;
@@ -839,9 +1057,9 @@ const SAMPLE_QUESTIONS = [
     const objChecked = state.set.filter((x, i) => !isEssay(x) && state.log[i].checked);
     const objRight = state.set.filter((x, i) => !isEssay(x) && state.log[i].checked && isRight(x, state.log[i])).length;
     $("#scoreText").textContent = objChecked.length ? `맞힌 문제 ${objRight} / ${objChecked.length}` : "";
-    $("#qnum").textContent = `문제 ${state.pos + 1}` + (isEssay(q) ? " · 서술형" : "");
+    $("#qnum").innerHTML = qnumHtml(q, curLog(), state.pos);
     $("#qtext").innerHTML = fmt(q.question);
-    $("#material").innerHTML = renderMaterial(q.material) + (isHap(q) ? bogiBox(q) : "");
+    $("#material").innerHTML = renderMaterial(q.material) + (isHap(q) ? bogiBox(q, curLog()) : "");
     renderAnswer();
     renderNav();
   }
@@ -858,15 +1076,20 @@ const SAMPLE_QUESTIONS = [
       else { fb.innerHTML = ""; fb.classList.add("hidden"); }
       return;
     }
-    $("#answerArea").innerHTML = `<div class="choices">${q.choices.map((c, i) => {
+    const row = q.choices.every((c) => plain(c).length <= 10);
+    $("#answerArea").innerHTML = `<div class="choices${row ? " row" : ""}">${q.choices.map((c, i) => {
       const n = i + 1;
-      let cls = "choice", mark = "";
+      let cls = "choice", mark = "", line = "";
       if (st.checked) {
-        if (n === q.answer) { cls += " correct"; mark = "정답"; }
-        else if (n === st.sel) { cls += " miss"; mark = "내 답"; }
+        const fx = isNew(q) && !isHap(q) && q.fix ? q.fix[n] : null;
+        const ms = isNew(q) && !isHap(q) && q.miss ? q.miss[n] : null;
+        if (n === q.answer) { cls += fx ? " x ans" : " correct"; mark = row ? "" : "정답"; }
+        else if (fx || ms) cls += " x";
+        if (fx) line = `<span class="fixline"><b>옳은 설명:</b>${fmt(fx)}</span>`;
+        else if (ms) line = `<span class="fixline"><b class="why">틀린 곳:</b>${fmt(ms)}</span>`;
       }
       return `<button type="button" class="${cls}" data-n="${n}" aria-pressed="${st.sel === n}" ${st.checked ? "disabled" : ""}>` +
-        `<span class="no">${CIRCLED[i]}</span><span>${fmt(c)}</span>${mark ? `<span class="mark">${mark}</span>` : ""}</button>`;
+        `<span class="no">${CIRCLED[i]}</span><span class="cbody">${fmt(c)}${line}</span>${mark ? `<span class="mark">${mark}</span>` : ""}</button>`;
     }).join("")}</div>`;
     btn.textContent = "정답 확인";
     btn.disabled = st.checked || st.sel == null;
@@ -877,9 +1100,14 @@ const SAMPLE_QUESTIONS = [
 
   function objFeedback(q, st) {
     const ok = st.sel === q.answer, ansNo = CIRCLED[q.answer - 1];
-    let h = `<div class="result ${ok ? "ok" : "no"}">${ok ? "정답입니다!" : `아쉽습니다. 정답은 ${ansNo}번입니다.`}</div>` + metaLine(q);
+    let h = `<div class="result ${ok ? "ok" : "no"}">${ok ? "정답입니다." : `정답은 ${ansNo}번입니다.<span class="mine">(내 답: ${CIRCLED[st.sel - 1]})</span>`}</div>`;
+    if (isNew(q)) {
+      if (q.explanation) h += `<p class="expl"><b>풀이</b>${fmt(q.explanation)}</p>`;
+      return h + summaryBlock(q.group);
+    }
+    h += metaLine(q);
     if (isHap(q)) {
-      h += `<section class="fb"><h3>보기 해설</h3>${bogiReview(q, st.sel)}${q.explanation ? `<p style="margin-top:10px">${fmt(q.explanation)}</p>` : ""}</section>`;
+      if (q.explanation) h += `<section class="fb"><p>${fmt(q.explanation)}</p></section>`;
     } else {
       h += `<section class="fb"><h3>정답 해설</h3><p class="ans-line">${ansNo} ${fmt(q.choices[q.answer - 1])}</p><p>${fmt(q.explanation)}</p></section>`;
       const items = [];
@@ -895,10 +1123,10 @@ const SAMPLE_QUESTIONS = [
 
   function essayFeedback(q, st) {
     const graded = st.self != null;
-    return metaLine(q) +
+    return (isNew(q) ? "" : metaLine(q)) +
       `<section class="fb"><h3>모범 답안</h3><p>${fmt(q.modelAnswer)}</p></section>` +
       `<section class="fb"><h3>채점 요소</h3><ul class="pts">${(q.points || []).map((p) => `<li>${fmt(p)}</li>`).join("")}</ul></section>` +
-      conceptBox(q) +
+      (isNew(q) ? summaryBlock(q.group) : conceptBox(q)) +
       `<div class="self"><div class="q">${graded ? `스스로 채점: ${SELF[st.self]}` : "채점 요소와 비교해서 내 답을 스스로 채점해 보세요."}</div>` +
       `<div class="self-btns">${Object.keys(SELF).map((k) => `<button type="button" data-self="${k}" aria-pressed="${st.self === k}" ${state.saved ? "disabled" : ""}>${SELF[k]}</button>`).join("")}</div></div>`;
   }
@@ -916,6 +1144,8 @@ const SAMPLE_QUESTIONS = [
     if (fin) box.innerHTML = `<div class="fin"><span>${state.saved ? "결과가 기록되었습니다." : "모든 문제를 풀었습니다."}</span><button type="button" data-act="result">결과 보기</button></div>`;
     else if (last) box.innerHTML = `<div class="todo"><span>아직 끝내지 않은 문제가 ${undone}개 있습니다.</span><button type="button" data-act="jump">그 문제로 가기</button></div>`;
     else box.innerHTML = "";
+    const anyDone = state.set.some((q, i) => done(q, state.log[i]));
+    $("#partialBtn").classList.toggle("hidden", state.saved || !anyDone);
   }
 
   function choose(n) {
@@ -936,6 +1166,7 @@ const SAMPLE_QUESTIONS = [
     const st = curLog();
     if (state.saved || !st.revealed) return;
     st.self = v;
+    $("#qnum").innerHTML = qnumHtml(cur(), st, state.pos);
     renderAnswer();
     renderNav();
   }
@@ -1005,6 +1236,7 @@ const SAMPLE_QUESTIONS = [
         b[1]++; if (right) b[0]++;
       }
       const r = S.q[q.id] || (S.q[q.id] = { n: 0, w: 0, last: null, sel: null, t: 0 });
+      if (REV[q.id]) r.rev = String(REV[q.id]);
       r.n++; r.last = right;
       if (!right) { r.w++; r.sel = isEssay(q) ? st.self : st.sel; r.t = Date.now(); }
     });
@@ -1013,6 +1245,7 @@ const SAMPLE_QUESTIONS = [
     saveStore(S);
   }
   function openResult(tab) {
+    state.partial = false;
     if (tab === "now" && !state.saved) {
       if (!allDone()) return;
       recordRun();
@@ -1029,7 +1262,8 @@ const SAMPLE_QUESTIONS = [
     const tabs = [["now", "이번 결과"], ["history", "누적 기록"], ["notes", "오답 정리"]];
     $("#resultTabs").innerHTML = tabs.map(([k, l]) =>
       `<button type="button" data-tab="${k}" aria-pressed="${state.tab === k}" ${k === "now" && !state.saved ? "disabled" : ""}>${l}</button>`).join("");
-    $("#resultTitle").textContent = state.saved ? `결과 · ${state.label}` : "기록";
+    $("#resultTitle").textContent = state.saved ? `결과 · ${state.label}` : state.partial ? `지금까지 푼 문제 · ${state.label}` : "기록";
+    $("#resumeBtn").classList.toggle("hidden", !state.partial);
     $("#resultBody").innerHTML = state.tab === "now" ? renderNow() : state.tab === "history" ? renderHistory() : renderNotes();
   }
   $("#resultTabs").addEventListener("click", (e) => {
@@ -1074,14 +1308,6 @@ const SAMPLE_QUESTIONS = [
         return { label: t, ok: xs.filter((x) => isRight(x.q, x.st)).length, n: xs.length };
       });
       h += `<h3>범위별 정답률</h3>${bars(partItems)}<h3>유형별 정답률</h3>${bars(typeItems)}`;
-    }
-    const mis = [];
-    pairs.forEach((x) => misjudged(x.q, x.st.sel).forEach((m) => mis.push({ x, m })));
-    if (pairs.some((x) => isHap(x.q))) {
-      h += `<h3>헷갈린 보기</h3>`;
-      h += mis.length ? `<ul class="mislist">${mis.map(({ x, m }) =>
-        `<li><span class="qref">문제 ${x.i + 1}</span><b>${m.L}.</b> ${fmt(bogiBody(m.b))}<div class="mis-note">▲ ${m.note}</div><p>${fmt(m.b.why)}</p></li>`).join("")}</ul>`
-        : `<p class="empty">헷갈린 보기가 없습니다.</p>`;
     }
     const wrongN = pairs.filter((x) => !isRight(x.q, x.st)).length;
     h += `<div class="btn-row">` +
@@ -1135,7 +1361,7 @@ const SAMPLE_QUESTIONS = [
     const nf = state.nf;
     let items;
     if (nf.scope === "now") {
-      items = state.set.map((q, i) => ({ q, st: state.log[i], i })).filter((x) => !isRight(x.q, x.st))
+      items = state.set.map((q, i) => ({ q, st: state.log[i], i })).filter((x) => done(x.q, x.st) && !isRight(x.q, x.st))
         .map((x) => ({ q: x.q, sel: isEssay(x.q) ? x.st.self : x.st.sel, text: x.st.text, idx: x.i }));
     } else {
       const S = loadStore();
@@ -1148,54 +1374,108 @@ const SAMPLE_QUESTIONS = [
     return items;
   }
 
-  function noteBody(x) {
-    const q = x.q;
-    if (isEssay(q)) {
-      return `<div class="ans-pair"><p><b>스스로 채점</b> <span class="mine-ans">${SELF[x.sel] || "-"}</span></p></div>` +
-        (x.text ? `<section class="fb"><h3>내가 쓴 답</h3><p class="mytext">${esc(x.text).replace(/\n/g, "<br>")}</p></section>` : "") +
-        `<section class="fb"><h3>모범 답안</h3><p>${fmt(q.modelAnswer)}</p></section>` +
-        `<section class="fb"><h3>채점 요소</h3><ul class="pts">${(q.points || []).map((p) => `<li>${fmt(p)}</li>`).join("")}</ul></section>`;
-    }
+  /* 개념 튼튼: 틀린 문제에서 학생이 헷갈린 내용을 '옳은 문장'으로만 모읍니다 */
+  function strongLines(x) {
+    const q = x.q, out = [];
     const valid = x.sel >= 1 && x.sel <= 5;
-    const pair = `<div class="ans-pair">` +
-      (valid ? `<p><b>내가 고른 답</b> <span class="mine-ans">${CIRCLED[x.sel - 1]} ${fmt(q.choices[x.sel - 1])}</span></p>` : "") +
-      `<p><b>정답</b> <span class="right-ans">${CIRCLED[q.answer - 1]} ${fmt(q.choices[q.answer - 1])}</span></p></div>`;
-    if (isHap(q)) return pair + `<section class="fb"><h3>보기 해설</h3>${bogiReview(q, x.sel)}${q.explanation ? `<p style="margin-top:10px">${fmt(q.explanation)}</p>` : ""}</section>`;
-    return pair +
-      (valid && q.wrong && q.wrong[x.sel] ? `<section class="fb"><h3>내가 고른 답이 틀린 까닭</h3><p>${fmt(q.wrong[x.sel])}</p></section>` : "") +
-      `<section class="fb"><h3>정답 해설</h3><p>${fmt(q.explanation)}</p></section>`;
+    if (Array.isArray(q.strong) && q.strong.length) return q.strong;
+    if (isEssay(q)) return [q.modelAnswer || q.concept];
+    if (isHap(q)) {
+      if (valid) {
+        const S = setOf(q.choices[x.sel - 1]);
+        q.bogi.forEach((b) => {
+          if (S.has(bogiLetter(b)) === b.ok) return;
+          out.push(b.ok ? bogiBody(b) : (b.fix || q.concept));
+        });
+      }
+      return out.length ? out : [q.concept];
+    }
+    if (isNew(q) && !hasMiss(q)) {
+      const fx = q.fix || {};
+      [q.answer, valid ? x.sel : 0].forEach((n) => { if (n >= 1 && n <= 5) out.push(fx[n] || q.choices[n - 1]); });
+      return out;
+    }
+    return [q.concept];
+  }
+  function noteGroups(items) {
+    const map = new Map();
+    items.forEach((x) => {
+      const k = gkey(x.q);
+      if (!map.has(k)) map.set(k, { k, q: x.q, items: [] });
+      map.get(k).items.push(x);
+    });
+    const rank = (gr) => [PART_ORDER.indexOf(gr.q.part), isNew(gr.q) ? GROUP_KEYS.indexOf(gr.q.group) : 9999, DATA.indexOf(gr.q)];
+    return [...map.values()].sort((a, b) => {
+      const A = rank(a), B = rank(b);
+      return A[0] - B[0] || A[1] - B[1] || A[2] - B[2];
+    });
+  }
+  function groupNote(gr, nf) {
+    const q = gr.q, g = isNew(q) ? GROUP_DEF[q.group] : null;
+    const seen = new Set(), lines = [];
+    gr.items.forEach((x) => strongLines(x).forEach((t) => {
+      const key = plain(t).replace(/\s+/g, "");
+      if (!key || seen.has(key)) return;
+      seen.add(key); lines.push(t);
+    }));
+    const title = g ? q.group : q.section;
+    const sub = g ? g.section : (PART_NAMES[q.part] || "");
+    const fixed = nf.scope === "all" ? gr.items.filter((x) => x.last === true).length : 0;
+    let h = `<article class="note"><div class="note-head"><span class="chip">${esc(q.part)}</span>${esc(sub)}` +
+      `${fixed ? `<span class="fixed">✓ 다시 맞힘 ${fixed}개</span>` : ""}<span class="cnt">틀린 문제 ${gr.items.length}개</span></div>` +
+      `<h2 class="note-title">${esc(title)}</h2>` +
+      `<h3 class="sub">개념 튼튼</h3><ul class="strong">${lines.map((t) => `<li>${fmt(t)}</li>`).join("")}</ul>`;
+    if (g) {
+      const body = groupBody(g);
+      if (body) h += `<section class="sum"><h3>한눈에 정리</h3>${body}</section>`;
+      h += tipsBox(g);
+    }
+    return h + `</article>`;
+  }
+  /* 같은 개념 문제: 틀린 문제가 있는 묶음의 문항 가운데 아직 맞히지 못한 것 */
+  function drillSet(items) {
+    const keys = new Set(items.map((x) => gkey(x.q)));
+    const S = loadStore();
+    const rightNow = new Set(state.set.filter((q, i) => state.log[i] && done(q, state.log[i]) && isRight(q, state.log[i])).map((q) => q.id));
+    const rank = (q) => [PART_ORDER.indexOf(q.part), isNew(q) ? GROUP_KEYS.indexOf(q.group) : 9999, DATA.indexOf(q)];
+    return DATA.filter((q) => keys.has(gkey(q)) && !rightNow.has(q.id) && !(S.q[q.id] && S.q[q.id].last === true))
+      .sort((a, b) => { const A = rank(a), B = rank(b); return A[0] - B[0] || A[1] - B[1] || A[2] - B[2]; });
   }
 
   function renderNotes() {
     const nf = state.nf;
-    if (!state.saved) nf.scope = "all";
+    if (!state.saved && !state.partial) nf.scope = "all";
     const ts = teachersAvail();
     const items = noteItems();
-    const scopeLabel = nf.scope === "now" ? `이번 회차(${state.label})` : "누적 전체";
+    const groups = noteGroups(items);
+    const nowName = state.saved ? "이번 회차" : "지금까지 푼 문제";
+    const doneN = state.set.filter((q, i) => done(q, state.log[i])).length;
+    const scopeLabel = nf.scope === "now" ? `${nowName}(${state.label})` : "누적 전체";
     const tLabel = nf.teacher === "all" ? "전체 범위" : rangeLabel(nf.teacher);
     const d = new Date();
     let h = `<div class="filters no-print">` +
-      `<button type="button" class="chipbtn" data-scope="now" aria-pressed="${nf.scope === "now"}" ${state.saved ? "" : "disabled"}>이번 회차</button>` +
+      `<button type="button" class="chipbtn" data-scope="now" aria-pressed="${nf.scope === "now"}" ${state.saved || state.partial ? "" : "disabled"}>${nowName}</button>` +
       `<button type="button" class="chipbtn" data-scope="all" aria-pressed="${nf.scope === "all"}" ${STORE_OK ? "" : "disabled"}>누적 전체</button>` +
       (nf.scope === "all" ? `<button type="button" class="chipbtn" data-hide="1" aria-pressed="${nf.hideFixed}">다시 맞힌 문항 숨기기</button>` : "") +
       `<span class="sep"></span>` +
       `<button type="button" class="chipbtn" data-t="all" aria-pressed="${nf.teacher === "all"}">전체</button>` +
       ts.map((t) => `<button type="button" class="chipbtn" data-t="${t}" aria-pressed="${nf.teacher === t}">${t}</button>`).join("") +
       `<button type="button" class="chipbtn print" data-act="print" ${items.length ? "" : "disabled"}>인쇄</button></div>`;
-    h += `<div class="print-only"><b>${esc(SUBJECT_TITLE)} · 오답 정리</b> — ${esc(scopeLabel)} · ${esc(tLabel)} · ${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}.</div>`;
-    h += `<p class="ncount">${esc(scopeLabel)} · ${esc(tLabel)} · 오답 ${items.length}문항</p>`;
+    h += `<div class="print-only print-head"><div class="ph-top"><b>${esc(SUBJECT_TITLE)} · 오답 정리</b><span>${esc(scopeLabel)} · ${esc(tLabel)}<br>${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}.</span></div>` +
+      `<div class="print-who">학번 <span></span> 이름 <span></span></div></div>`;
+    h += `<p class="ncount"><span class="no-print">${esc(scopeLabel)} · ${esc(tLabel)} · </span>틀린 문제 ${items.length}개 · 개념 ${groups.length}개` +
+      `${state.partial && nf.scope === "now" ? ` · 푼 문제 ${doneN} / ${state.set.length}` : ""}` +
+      `${items.length ? `<span class="print-only"> — 개념마다 '개념 튼튼'을 먼저 읽고, 정리표를 손으로 가리고 말해 봅니다.</span>` : ""}</p>`;
     if (!items.length) {
-      h += `<p class="empty" style="margin-top:12px">${nf.scope === "now" ? "이번 회차에서 틀린 문제가 없습니다." : "조건에 맞는 오답이 없습니다."}</p>`;
+      h += `<p class="empty" style="margin-top:12px">${nf.scope === "now" ? (state.saved ? "이번 회차에서 틀린 문제가 없습니다." : "지금까지 틀린 문제가 없습니다.") : "조건에 맞는 오답이 없습니다."}</p>`;
       return h;
     }
-    h += items.map((x) => {
-      const q = x.q;
-      const right = nf.scope === "now"
-        ? `<span class="cnt">문제 ${x.idx + 1}</span>`
-        : `${x.last ? `<span class="fixed">✓ 다시 맞힘</span>` : ""}<span class="cnt">틀림 ${x.w}회 / ${x.n}회</span>`;
-      return `<article class="note"><div class="note-head"><span class="chip">${esc(q.part)}</span>${esc(PART_NAMES[q.part] || "")} · ${esc(q.section)} · ${esc(q.type)}${right}</div>` +
-        `<p class="note-q">${fmt(q.question)}</p>${renderMaterial(q.material)}${noteBody(x)}${conceptBox(q)}</article>`;
-    }).join("");
+    h += groups.map((gr) => groupNote(gr, nf)).join("");
+    if (!state.partial) {
+      const drill = drillSet(items);
+      h += `<div class="btn-row no-print"><button type="button" class="primary" data-act="drill" ${drill.length ? "" : "disabled"}>` +
+        `${drill.length ? `같은 개념 문제 풀기 (${drill.length}문항)` : "같은 개념 문제를 모두 맞혔습니다"}</button></div>`;
+    }
     return h;
   }
 
@@ -1211,6 +1491,10 @@ const SAMPLE_QUESTIONS = [
     else if (act === "notes") { nf.scope = "now"; state.tab = "notes"; renderResult(); window.scrollTo(0, 0); }
     else if (act === "notesAll") { nf.scope = "all"; state.tab = "notes"; renderResult(); window.scrollTo(0, 0); }
     else if (act === "review") { state.pos = 0; $("#rangeTitle").textContent = state.label; show("quiz"); render(); }
+    else if (act === "drill") {
+      const set = drillSet(noteItems());
+      if (set.length) startRun(set, "같은 개념 문제 풀기", true);
+    }
     else if (act === "retry") {
       let set = state.set.filter((q, i) => !isRight(q, state.log[i]));
       if (state.order === "shuffle") set = shuffle(set);
