@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>통합과학2 기말고사 대비 문제</title>
+<script>
+/* =====================================================================
+   통합과학2 기말고사 대비 문제 — 문항 데이터
+   ---------------------------------------------------------------------
+   ■ 범위별 창에서는 아래 QUESTIONS 배열과 CORE_IDS 목록에만 손을 댑니다.
+     이 파일의 나머지 코드(뼈대)는 고치지 않습니다.
+   ■ QUESTIONS가 비어 있으면 화면에 '견본 문항'이 대신 보입니다.
+     문항을 하나라도 넣으면 견본은 저절로 사라집니다.
+   ■ 문항 형식은 요구명세서 5장을 따릅니다.
+     형식이 틀리면 브라우저 콘솔(F12)과 시작 화면에 경고가 나옵니다.
+
+   항목 요약
+     id          "A1-01"처럼 part-번호. 한 번 정하면 바꾸지 않습니다(누적 기록 기준).
+     part        "A1" "A2" "A3" "B" "C" "D"  (선생님은 첫 글자)
+     section     소단원 이름 — 정답 확인 뒤에만 보입니다.
+     type        "합답형" | "개념 이해" | "자료 해석" | "실험 탐구" | "서술형"
+     question    문제. 밑줄 <u>…</u>, 아래 첨자 <sub>…</sub>, 위 첨자 <sup>…</sup>
+     material    null | 자료 하나 | 자료 배열
+                 { kind: "text",  text: "…", cite: "…" }
+                 { kind: "list",  items: ["(가) …", "(나) …"] }
+                 { kind: "table", head: ["…"], rows: [["…"]], caption: "" }
+                 { kind: "svg",   svg: "<svg viewBox='…'>…</svg>", caption: "" }
+     concept     핵심 개념 한두 문장
+     ─ 객관식(개념 이해·자료 해석·실험 탐구)
+     choices     선지 5개 / answer 1~5 / explanation 정답 해설
+     wrong       { 선지 번호: "오답 해설" } — 정답을 뺀 4개
+     ─ 합답형
+     bogi        [{ text: "ㄱ. …", ok: true|false, why: "…" }, …] — 3개
+     choices     ㄱ / ㄴ / ㄷ / ㄱ, ㄴ / ㄱ, ㄷ / ㄴ, ㄷ / ㄱ, ㄴ, ㄷ 중 5개를 이 순서대로
+     answer      ok가 true인 보기들과 같은 선지 번호 / explanation(선택)
+     ─ 서술형(C·D)
+     modelAnswer 모범 답안 / points 채점 요소 배열
+     ─ 핵심 문항
+     CORE_IDS    핵심 문항 id 목록(범위마다 15문항 안팎). 시작 화면에서
+                 [핵심 문항]을 고르면 이 문항만 풉니다.
+   ===================================================================== */
+const SUBJECT_TITLE = "통합과학2 문제 풀이";
+const SUBJECT_KICKER = "비상교육 통합과학2 · 기말고사 대비";
+const TEACHER_NAMES = { A: "A 선생님", B: "B 선생님", C: "C 선생님", D: "D 선생님" };
+const PART_NAMES = {
+  A1: "태양 에너지의 생성과 전환",
+  A2: "에너지 효율과 신재생 에너지",
+  A3: "과학기술과 미래사회",
+  B:  "산성이 나타나는 까닭",
+  C:  "생물과 환경",
+  D:  "지구 환경변화와 인간생활"
+};
+const STORE_KEY = "tonggwa2-final-v1";
+
+const QUESTIONS = [
+
+/* ───────── 범위별 창에서 이 안에 문항을 넣습니다 ───────── */
+
+];
+
+/* 핵심 문항 id — 시작 화면에서 [핵심 문항]을 고르면 여기 적힌 문항만 풉니다.
+   범위마다 15문항 안팎을 적습니다. 비어 있으면 [핵심 문항] 버튼이 보이지 않습니다. */
+const CORE_IDS = [
+
+];
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --bg:#f4f2ec; --card:#ffffff; --ink:#1d232b; --sub:#5f6874; --line:#e2ddd2;
+    --accent:#24497c; --accent-soft:#e9eef7;
+    --ok:#1c7a4b; --ok-soft:#e5f3eb; --no:#b6382c; --no-soft:#fbebe9;
+    --warn:#a86a12; --warn-soft:#fcf2e3;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+  button{font:inherit;color:inherit}
+  .wrap{max-width:820px;margin:0 auto;padding:18px 16px 56px}
+  .hidden{display:none !important}
+  .nw{white-space:nowrap}
+  .print-only{display:none}
+
+  /* 시작 화면 */
+  .start{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 24px;margin-top:5vh}
+  .start .kicker{font-size:.85rem;font-weight:700;letter-spacing:.06em;color:var(--accent)}
+  .start h1{font-size:1.7rem;line-height:1.3;margin:6px 0 6px}
+  .start .lead{color:var(--sub);margin:0 0 18px}
+  .field{margin:18px 0}
+  .field-label{font-weight:700;font-size:.92rem;margin-bottom:8px}
+  .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .opts.ranges{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+  .opt{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;text-align:left;line-height:1.5}
+  .opt b{display:block}
+  .opt small{display:block;color:var(--sub);font-size:.8rem}
+  .opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+  .btn-primary{display:block;width:100%;margin-top:22px;border:0;border-radius:12px;padding:14px;background:var(--accent);color:#fff;font-weight:700;font-size:1.05rem;cursor:pointer}
+  .btn-primary:disabled{background:#a9b3c2;cursor:default}
+  .btn-line{display:block;width:100%;margin-top:10px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px;font-weight:700;cursor:pointer}
+  .btn-line:disabled{color:#a8adb4;cursor:default}
+  .keys{margin:14px 0 0;color:var(--sub);font-size:.82rem;text-align:center}
+  .banner{margin:14px 0 0;padding:10px 12px;border-radius:10px;font-size:.88rem;line-height:1.55}
+  .banner.sample{background:var(--accent-soft);color:var(--accent)}
+  .banner.warn{background:var(--no-soft);color:var(--no);font-weight:700}
+  .banner.info{background:#f1eee6;color:var(--sub)}
+
+  /* 문제 화면 상단 */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .top .title{font-weight:700;font-size:.95rem;color:var(--sub)}
+  .btn-ghost{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 12px;font-size:.88rem;cursor:pointer;white-space:nowrap}
+  .progress{display:flex;align-items:center;gap:12px;margin:12px 0 14px}
+  .progress .count{font-weight:800;font-variant-numeric:tabular-nums;min-width:64px}
+  .bar{flex:1;height:8px;background:#e6e1d6;border-radius:999px;overflow:hidden}
+  .bar > span{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .25s}
+  .progress .score{font-size:.85rem;color:var(--sub);white-space:nowrap}
+
+  /* 문제 카드 */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px}
+  .qnum{font-weight:800;color:var(--accent);font-size:.95rem;margin-bottom:4px}
+  .qtext{font-size:1.1rem;font-weight:600;margin:0 0 14px}
+  .qtext u, .mat u, .choice u{text-decoration-thickness:2px;text-underline-offset:3px}
+
+  /* 자료 */
+  .mat{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 16px;background:#fbfaf7}
+  .mat p{margin:0}
+  .mat .cite{text-align:right;color:var(--sub);font-size:.88rem;margin-top:8px}
+  .mat-list p, .mat-bogi p{display:flex;gap:8px;padding:3px 0}
+  .mat .lbl{flex:0 0 auto;font-weight:700}
+  .mat-bogi{position:relative;padding-top:20px;margin-top:10px}
+  .bogi-tag{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:#fff;border:1px solid var(--line);border-radius:999px;padding:0 12px;font-size:.85rem;font-weight:700}
+  .tbl-wrap{overflow-x:auto}
+  .mat table{border-collapse:collapse;width:100%;font-size:.93rem;background:#fff}
+  .mat th, .mat td{border:1px solid var(--line);padding:6px 10px;text-align:center;vertical-align:middle}
+  .mat th{background:#f1eee6;font-weight:700}
+  .mat .cap, .mat figcaption{color:var(--sub);font-size:.85rem;text-align:center;margin-top:6px}
+  .mat-svg{margin:0 0 16px;padding:10px;overflow-x:auto}
+  .mat-svg svg{display:block;width:100%;max-width:620px;height:auto;margin:0 auto}
+
+  /* 선지 */
+  .choices{display:flex;flex-direction:column;gap:8px}
+  .choice{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer;transition:border-color .12s, background .12s}
+  .choice:hover:not(:disabled){border-color:#b9c4d6}
+  .choice .no{flex:0 0 auto;font-weight:800;color:var(--sub);font-size:1.05rem;line-height:1.6}
+  .choice[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+  .choice[aria-pressed="true"] .no{color:var(--accent)}
+  .choice:disabled{cursor:default;color:var(--ink)}
+  .choice.correct{border-color:var(--ok);background:var(--ok-soft)}
+  .choice.correct .no{color:var(--ok)}
+  .choice.miss{border-color:var(--no);background:var(--no-soft)}
+  .choice.miss .no{color:var(--no)}
+  .choice .mark{margin-left:auto;flex:0 0 auto;font-size:.8rem;font-weight:700;padding-left:8px;line-height:1.9}
+  .choice.correct .mark{color:var(--ok)}
+  .choice.miss .mark{color:var(--no)}
+
+  /* 서술형 */
+  .essay-label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px}
+  .essay-label small{font-weight:500;color:var(--sub)}
+  .essay textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;line-height:1.6;resize:vertical;background:#fff}
+  .essay textarea:focus{outline:none;border-color:var(--accent)}
+
+  .actions{margin-top:16px}
+  .btn-check{width:100%;border:0;border-radius:12px;padding:13px;background:var(--accent);color:#fff;font-weight:700;font-size:1.02rem;cursor:pointer}
+  .btn-check:disabled{background:#a9b3c2;cursor:default}
+
+  /* 해설 */
+  .feedback{margin-top:16px}
+  .result{border-radius:12px;padding:12px 14px;font-weight:800;font-size:1.05rem}
+  .result.ok{background:var(--ok-soft);color:var(--ok)}
+  .result.no{background:var(--no-soft);color:var(--no)}
+  .meta{margin:10px 2px 4px;font-size:.85rem;color:var(--sub)}
+  .meta b{color:var(--ink);font-weight:700}
+  .fb{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+  .fb h3{margin:0 0 6px;font-size:.95rem;color:var(--accent)}
+  .fb p{margin:0}
+  .fb .ans-line{font-weight:700;margin-bottom:4px}
+  .fb ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .fb li .ch{font-weight:700}
+  .fb li .ch .n{color:var(--no);margin-right:4px}
+  .fb li p{color:#2f3741;margin-top:2px}
+  .fb li.mine{background:var(--no-soft);border-radius:10px;padding:8px 10px}
+  .tag-mine{display:inline-block;margin-left:6px;font-size:.75rem;font-weight:800;color:var(--no)}
+  .bogi-review{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .bogi-review li{padding:8px 10px;border-radius:10px;background:#fbfaf7}
+  .bogi-review li.mis{background:var(--warn-soft);outline:1.5px solid #efd9b4}
+  .bogi-review p{margin:2px 0 0;color:#2f3741}
+  .bj{display:inline-block;font-size:.76rem;font-weight:800;border-radius:6px;padding:0 6px;margin-right:6px;vertical-align:1px}
+  .bj.t{background:var(--ok-soft);color:var(--ok)}
+  .bj.f{background:var(--no-soft);color:var(--no)}
+  .mis-note{color:var(--warn);font-weight:800;font-size:.86rem;margin-top:2px}
+  .pts{padding-left:1.2em !important;list-style:disc !important;gap:4px !important}
+  .concept{margin-top:14px;background:var(--accent-soft);border-radius:12px;padding:10px 14px}
+  .concept h3{margin:0 0 2px;font-size:.9rem;color:var(--accent)}
+  .concept p{margin:0}
+  .self{margin-top:14px;border:1.5px dashed #b9c4d6;border-radius:12px;padding:12px 14px}
+  .self .q{font-weight:700;margin-bottom:8px}
+  .self-btns{display:flex;gap:8px}
+  .self-btns button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px;font-weight:700;cursor:pointer}
+  .self-btns button:disabled{cursor:default}
+  .self-btns button[data-self="ok"][aria-pressed="true"]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+  .self-btns button[data-self="part"][aria-pressed="true"]{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+  .self-btns button[data-self="no"][aria-pressed="true"]{background:var(--no-soft);border-color:var(--no);color:var(--no)}
+
+  .nav{display:flex;gap:10px;margin-top:14px}
+  .nav button{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px;font-weight:700;cursor:pointer}
+  .nav button:disabled{color:#a8adb4;cursor:default}
+  .nav .next{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .nav .next:disabled{background:#d9d5cc;border-color:#d9d5cc;color:#fff}
+  .nav .next.go-result{background:var(--ok);border-color:var(--ok)}
+  .remain{margin-top:10px}
+  .remain > div{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:12px;padding:10px 12px;font-size:.92rem;font-weight:700}
+  .remain .todo{background:var(--warn-soft);color:var(--warn)}
+  .remain .fin{background:var(--ok-soft);color:var(--ok)}
+  .remain button{border:0;border-radius:10px;padding:7px 12px;font-weight:700;cursor:pointer;color:#fff;white-space:nowrap}
+  .remain .todo button{background:var(--warn)}
+  .remain .fin button{background:var(--ok)}
+
+  /* 결과 화면 */
+  .tabs{display:flex;gap:6px;margin:12px 0}
+  .tabs button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 6px;font-weight:700;cursor:pointer}
+  .tabs button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .tabs button:disabled{color:#b5b9bf;cursor:default}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+  .panel > h3{font-size:1rem;margin:24px 0 10px}
+  .panel > h3:first-child{margin-top:0}
+  .panel .empty{color:var(--sub);margin:0}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+  .tile{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fbfaf7}
+  .tile .k{font-size:.85rem;color:var(--sub);font-weight:700}
+  .tile .v{font-size:1.7rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.3}
+  .tile .v small{font-size:1rem;color:var(--sub);font-weight:700}
+  .tile .s{font-size:.85rem;color:var(--sub)}
+  .bars{display:flex;flex-direction:column;gap:10px}
+  .bar-row{display:grid;grid-template-columns:minmax(90px,11rem) 1fr 5.2rem;gap:10px;align-items:center}
+  .bar-label{font-weight:700;font-size:.9rem;line-height:1.3}
+  .bar-label small{display:block;font-weight:500;color:var(--sub);font-size:.78rem}
+  .bar-track{height:12px;background:#ece8de;border-radius:4px;overflow:hidden}
+  .bar-track span{display:block;height:100%;background:var(--accent);border-radius:0 4px 4px 0}
+  .bar-row.weak .bar-track span{background:var(--warn)}
+  .bar-val{font-weight:800;font-variant-numeric:tabular-nums;font-size:.92rem;text-align:right;line-height:1.3}
+  .bar-val small{display:block;color:var(--sub);font-weight:500;font-size:.78rem}
+  .weak-tag{display:block;margin-top:2px;color:var(--warn);font-size:.75rem;font-weight:800}
+  .runs{display:flex;align-items:stretch;gap:6px;height:180px;overflow-x:auto;padding-top:4px}
+  .run{flex:0 0 38px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+  .run .pv{font-size:.72rem;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
+  .run .col{width:22px;background:var(--accent);border-radius:4px 4px 0 0;min-height:2px}
+  .run .xl{width:100%;border-top:1px solid #cfc8b8;text-align:center;font-size:.72rem;color:var(--sub);padding-top:2px}
+  .run.redo .col{background:#8fa3c4}
+  .legend-note{font-size:.8rem;color:var(--sub);margin-top:6px}
+  .wlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .wlist li{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#fbfaf7;font-size:.92rem}
+  .wlist .wtop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.82rem;color:var(--sub)}
+  .wlist .wcnt{margin-left:auto;font-weight:800;color:var(--no)}
+  .mislist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .mislist li{background:var(--warn-soft);border-radius:12px;padding:8px 12px}
+  .mislist .qref{font-size:.8rem;font-weight:800;color:var(--sub);margin-right:6px}
+  .mislist p{margin:2px 0 0;color:#2f3741;font-size:.92rem}
+  .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .btn-row button{flex:1 1 180px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px;font-weight:700;cursor:pointer}
+  .btn-row button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn-row button.danger{color:var(--no);border-color:#efc4be}
+  .btn-row button.danger.armed{background:var(--no);color:#fff;border-color:var(--no)}
+  .chip{display:inline-block;background:var(--ink);color:#fff;border-radius:6px;padding:0 7px;font-weight:800;font-size:.8rem}
+
+  /* 오답 정리 */
+  .filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+  .filters .sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+  .chipbtn{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:700;cursor:pointer}
+  .chipbtn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+  .chipbtn:disabled{color:#b5b9bf;cursor:default}
+  .chipbtn.print{margin-left:auto}
+  .ncount{font-size:.88rem;color:var(--sub);margin:8px 0 0}
+  .note{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;background:#fff}
+  .note-head{font-size:.82rem;color:var(--sub);display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+  .note-head .cnt{margin-left:auto;font-weight:800;color:var(--no)}
+  .note-head .fixed{font-weight:800;color:var(--ok)}
+  .note-q{font-weight:600;margin:0 0 10px}
+  .ans-pair p{margin:2px 0}
+  .mine-ans{color:var(--no);font-weight:700}
+  .right-ans{color:var(--ok);font-weight:700}
+  .mytext{white-space:normal;background:#fbfaf7;border-radius:8px;padding:6px 10px}
+
+  @media (max-width:480px){
+    .wrap{padding:12px 10px 48px}
+    .card, .panel{padding:18px 14px}
+    .start{padding:22px 18px}
+    .qtext{font-size:1.04rem}
+    .bar-row{grid-template-columns:minmax(70px,7rem) 1fr 4.4rem;gap:8px}
+    .tabs button{font-size:.9rem}
+    .mat-svg svg{min-width:440px}
+  }
+  @media print{
+    body{background:#fff;font-size:12pt}
+    .wrap{max-width:none;padding:0}
+    #startView, #quizView, .no-print{display:none !important}
+    .print-only{display:block}
+    .panel{border:0;padding:0}
+    .note{break-inside:avoid;page-break-inside:avoid}
+    .mat{background:#fff}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 시작 화면 -->
+  <section id="startView" class="start">
+    <div class="kicker" id="kicker"></div>
+    <h1 id="mainTitle"></h1>
+    <p class="lead">한 문제씩 풀고 [정답 확인]으로 해설을 봅니다. 범위를 끝까지 풀면 결과와 오답 정리가 나옵니다.</p>
+
+    <div class="field">
+      <div class="field-label">범위</div>
+      <div class="opts ranges" id="rangeOpts"></div>
+    </div>
+    <div class="field" id="qsetField">
+      <div class="field-label">문항</div>
+      <div class="opts" id="qsetOpts"></div>
+    </div>
+    <div class="field">
+      <div class="field-label">문제 순서</div>
+      <div class="opts" id="orderOpts">
+        <button type="button" class="opt" data-order="seq" aria-pressed="true">차례대로</button>
+        <button type="button" class="opt" data-order="shuffle" aria-pressed="false">섞어서</button>
+      </div>
+    </div>
+    <button type="button" class="btn-primary" id="startBtn">시작하기</button>
+    <button type="button" class="btn-line" id="notesBtn">오답 정리 보기</button>
+    <div id="startNotes"></div>
+    <p class="keys">키보드: 1~5 선지 고르기 · Enter 정답 확인 / 다음 · ← → 이전 / 다음</p>
+  </section>
+
+  <!-- 문제 화면 -->
+  <section id="quizView" class="hidden">
+    <div class="top">
+      <div class="title" id="rangeTitle"></div>
+      <button type="button" class="btn-ghost" id="homeBtn">처음으로</button>
+    </div>
+    <div class="progress">
+      <div class="count" id="progressText">1 / 1</div>
+      <div class="bar"><span id="bar"></span></div>
+      <div class="score" id="scoreText"></div>
+    </div>
+
+    <article class="card" id="card">
+      <div class="qnum" id="qnum"></div>
+      <p class="qtext" id="qtext"></p>
+      <div id="material"></div>
+      <div id="answerArea"></div>
+      <div class="actions"><button type="button" class="btn-check" id="checkBtn" disabled>정답 확인</button></div>
+      <div class="feedback hidden" id="feedback"></div>
+    </article>
+
+    <div class="nav">
+      <button type="button" id="prevBtn">← 이전</button>
+      <button type="button" class="next" id="nextBtn">다음 →</button>
+    </div>
+    <div class="remain" id="remain"></div>
+  </section>
+
+  <!-- 결과 화면 -->
+  <section id="resultView" class="hidden">
+    <div class="top no-print">
+      <div class="title" id="resultTitle"></div>
+      <button type="button" class="btn-ghost" id="homeBtn2">처음으로</button>
+    </div>
+    <div class="tabs no-print" id="resultTabs"></div>
+    <div class="panel" id="resultBody"></div>
+  </section>
+
+</div>
+<noscript>이 페이지는 자바스크립트가 켜져 있어야 동작합니다.</noscript>
+
+<script>
+/* =====================================================================
+   여기부터는 뼈대 코드입니다. 범위별 창에서는 고치지 않습니다.
+   ===================================================================== */
+
+/* 견본 문항 — QUESTIONS가 비어 있을 때만 보입니다(형식 견본). */
+const SAMPLE_QUESTIONS = [
+{
+  id: "A1-01", part: "A1", section: "01 태양 에너지의 생성과 전환",
+  type: "합답형",
+  question: "태양 에너지의 생성에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은?",
+  material: null,
+  bogi: [
+    { text: "ㄱ. 태양 중심부에서는 수소 원자핵이 충돌하여 헬륨 원자핵이 만들어지는 수소 핵융합 반응이 일어납니다.", ok: true,
+      why: "옳습니다. 약 1500만 K의 초고온 상태인 태양 중심부에서 수소 원자핵이 단계별로 충돌하여 헬륨 원자핵이 만들어집니다." },
+    { text: "ㄴ. 헬륨 원자핵 1개의 질량은 반응에 참여한 양성자 2개와 중성자 2개의 질량을 모두 더한 것보다 큽니다.", ok: false,
+      why: "틀립니다. 헬륨 원자핵 1개의 질량은 양성자 2개와 중성자 2개의 질량을 모두 더한 것보다 작습니다. 핵융합 반응 과정에서 질량이 줄어듭니다." },
+    { text: "ㄷ. 수소 핵융합 반응 과정에서 줄어든 질량만큼 태양 에너지가 생성됩니다.", ok: true,
+      why: "옳습니다. 질량과 에너지는 서로 변환될 수 있는 물리량이므로(질량·에너지 등가 원리), 줄어든 질량만큼 에너지가 생성됩니다." }
+  ],
+  choices: ["ㄱ", "ㄴ", "ㄱ, ㄷ", "ㄴ, ㄷ", "ㄱ, ㄴ, ㄷ"],
+  answer: 3,
+  explanation: "",
+  concept: "태양 중심부에서는 수소 핵융합 반응이 일어나며, 이 과정에서 줄어든 질량이 질량·에너지 등가 원리에 따라 태양 에너지로 바뀝니다."
+},
+{
+  id: "A1-02", part: "A1", section: "01 태양 에너지의 생성과 전환",
+  type: "자료 해석",
+  question: "그림은 지구에서 태양 에너지가 전환되는 예를 나타낸 것입니다. (가)~(다)에서 태양 에너지가 전환된 에너지를 옳게 짝 지은 것은?",
+  material: { kind: "svg", caption: "", svg: `<svg viewBox="0 0 600 292" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="태양 에너지가 (가) 바람, (나) 태양 전지, (다) 식물로 전환되는 모습">
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c8553d"/></marker></defs>
+  <g stroke="#e0a21b" stroke-width="3" stroke-linecap="round">
+    <line x1="338" y1="58" x2="350" y2="58"/><line x1="262" y1="58" x2="250" y2="58"/>
+    <line x1="300" y1="20" x2="300" y2="8"/><line x1="327" y1="31" x2="335" y2="23"/><line x1="273" y1="31" x2="265" y2="23"/>
+  </g>
+  <circle cx="300" cy="58" r="30" fill="#f6c445" stroke="#e0a21b" stroke-width="2"/>
+  <text x="300" y="120" text-anchor="middle" font-size="17" font-weight="700" fill="#1d232b">태양 에너지</text>
+  <g stroke="#c8553d" stroke-width="3" fill="none" marker-end="url(#arr)">
+    <path d="M268 132 L122 194"/><path d="M300 132 L300 194"/><path d="M332 132 L478 194"/>
+  </g>
+  <g font-size="16" fill="#1d232b" text-anchor="middle">
+    <rect x="30" y="200" width="170" height="78" rx="10" fill="#fff" stroke="#cfc8b8" stroke-width="1.5"/>
+    <rect x="215" y="200" width="170" height="78" rx="10" fill="#fff" stroke="#cfc8b8" stroke-width="1.5"/>
+    <rect x="400" y="200" width="170" height="78" rx="10" fill="#fff" stroke="#cfc8b8" stroke-width="1.5"/>
+    <text x="115" y="230" font-weight="700">(가) 바람</text>
+    <text x="300" y="230" font-weight="700">(나) 태양 전지</text>
+    <text x="485" y="230" font-weight="700">(다) 식물(광합성)</text>
+    <g fill="none" stroke="#a86a12" stroke-width="1.5" stroke-dasharray="4 3">
+      <rect x="62" y="243" width="56" height="24" rx="4"/><rect x="247" y="243" width="56" height="24" rx="4"/><rect x="432" y="243" width="56" height="24" rx="4"/>
+    </g>
+    <text x="146" y="261">에너지</text><text x="331" y="261">에너지</text><text x="516" y="261">에너지</text>
+  </g>
+</svg>` },
+  choices: [
+    "(가) 운동 에너지, (나) 전기 에너지, (다) 화학 에너지",
+    "(가) 운동 에너지, (나) 화학 에너지, (다) 전기 에너지",
+    "(가) 열에너지, (나) 전기 에너지, (다) 화학 에너지",
+    "(가) 전기 에너지, (나) 운동 에너지, (다) 화학 에너지",
+    "(가) 화학 에너지, (나) 전기 에너지, (다) 운동 에너지"
+  ],
+  answer: 1,
+  explanation: "태양 에너지는 열에너지 형태로 대기에 흡수되어 바람을 일으키므로 (가) 바람은 운동 에너지입니다. (나) 태양 전지는 빛에너지를 전기 에너지로, (다) 식물은 광합성으로 빛에너지를 화학 에너지로 전환합니다.",
+  wrong: {
+    2: "(나) 태양 전지는 빛에너지를 전기 에너지로 바꿉니다. 화학 에너지로 저장하는 것은 (다) 식물의 광합성입니다.",
+    3: "태양 에너지가 열에너지 형태로 대기에 흡수되는 것은 맞지만, 그 결과 생긴 (가) 바람은 운동 에너지입니다.",
+    4: "(가) 바람은 운동 에너지, (나) 태양 전지가 만드는 것은 전기 에너지입니다. 둘이 서로 바뀌었습니다.",
+    5: "(가) 바람은 운동 에너지이고, (다) 식물은 광합성으로 화학 에너지를 저장합니다. 운동 에너지로 바뀌는 것은 화석 연료가 자동차에서 연소할 때입니다."
+  },
+  concept: "지구에 도달한 태양 에너지는 바람(운동 에너지), 태양 전지(전기 에너지), 광합성(화학 에너지) 등 다양한 에너지로 전환됩니다."
+},
+{
+  id: "A1-03", part: "A1", section: "01 태양 에너지의 생성과 전환",
+  type: "개념 이해",
+  question: "지구에서 태양 에너지의 전환과 흐름에 대한 설명으로 <u>옳지 않은</u> 것은?",
+  material: null,
+  choices: [
+    "태양 에너지는 바다에 열에너지 형태로 흡수되어 물을 증발시킵니다.",
+    "지상에 내린 비와 눈은 위치 에너지 형태로 강의 상류, 댐 등에 저장됩니다.",
+    "광합성으로 태양의 빛에너지가 화학 에너지로 전환됩니다.",
+    "화석 연료의 화학 에너지는 연소 과정을 통해 운동 에너지, 열에너지로 전환됩니다.",
+    "화석 연료가 연소할 때 탄소는 산소로 바뀌어 대기 중으로 배출됩니다."
+  ],
+  answer: 5,
+  explanation: "화석 연료가 자동차나 공장에서 연소하면 탄소는 이산화 탄소로 바뀌어 대기 중으로 배출됩니다. 이 이산화 탄소는 다시 광합성에 쓰이는 순환 과정을 거칩니다.",
+  wrong: {
+    1: "옳은 설명입니다. 태양 에너지는 바다에 열에너지 형태로 흡수되어 물을 증발시키고, 수증기는 구름이 되어 비나 눈을 내립니다.",
+    2: "옳은 설명입니다. 지상에 내린 비와 눈은 위치 에너지 형태로 강의 상류, 댐 등에 저장됩니다.",
+    3: "옳은 설명입니다. 대기 중 이산화 탄소의 탄소는 광합성으로 식물에 양분으로 저장되고, 이때 빛에너지는 화학 에너지로 전환됩니다.",
+    4: "옳은 설명입니다. 화석 연료의 화학 에너지는 자동차나 공장에서 연소하여 운동 에너지, 열에너지로 전환됩니다."
+  },
+  concept: "탄소의 순환: 대기 중 이산화 탄소 → 광합성(빛에너지 → 화학 에너지) → 생명체의 유해가 화석 연료가 됨 → 연소(운동·열에너지) → 이산화 탄소로 대기에 배출됩니다."
+},
+{
+  id: "A1-04", part: "A1", section: "01 태양 에너지의 생성과 전환",
+  type: "자료 해석",
+  question: "표는 물의 순환 과정에서 태양 에너지가 전환되는 모습을 정리한 것입니다. (가), (나)에 들어갈 에너지를 옳게 짝 지은 것은?",
+  material: { kind: "table", caption: "",
+    head: ["과정", "에너지의 형태"],
+    rows: [
+      ["바다가 태양 에너지를 흡수하여 물이 증발합니다.", "열에너지"],
+      ["비와 눈이 강의 상류, 댐 등에 저장됩니다.", "(가)"],
+      ["강물이 흐릅니다.", "운동 에너지"],
+      ["수력 발전소에서 발전합니다.", "(나)"]
+    ] },
+  choices: [
+    "(가) 운동 에너지, (나) 전기 에너지",
+    "(가) 위치 에너지, (나) 전기 에너지",
+    "(가) 위치 에너지, (나) 화학 에너지",
+    "(가) 화학 에너지, (나) 전기 에너지",
+    "(가) 열에너지, (나) 빛에너지"
+  ],
+  answer: 2,
+  explanation: "지상에 내린 비와 눈은 위치 에너지 형태로 강의 상류, 댐 등에 저장되고, 물이 흐르며 생긴 운동 에너지는 수력 발전을 통해 전기 에너지로 전환됩니다.",
+  wrong: {
+    1: "(가) 강의 상류나 댐에 저장된 물은 높은 곳에 있으므로 위치 에너지를 가집니다. 운동 에너지는 물이 흐를 때 생깁니다.",
+    3: "(나) 수력 발전은 물의 운동 에너지를 전기 에너지로 전환합니다. 빛에너지가 화학 에너지로 전환되는 것은 광합성입니다.",
+    4: "(가) 저장된 물은 위치 에너지를 가집니다. 화학 에너지는 식물이나 화석 연료에 저장된 에너지입니다.",
+    5: "(가)는 위치 에너지, (나)는 전기 에너지입니다. 열에너지는 바다가 태양 에너지를 흡수할 때의 형태입니다."
+  },
+  concept: "물의 순환: 열에너지(증발) → 위치 에너지(강·댐에 저장) → 운동 에너지(물의 흐름) → 전기 에너지(수력 발전)."
+},
+{
+  id: "A1-05", part: "A1", section: "01 태양 에너지의 생성과 전환",
+  type: "서술형",
+  question: "태양에서 수소 핵융합 반응으로 에너지가 생성되는 까닭을 반응 전후의 질량 변화와 관련지어 서술하시오.",
+  material: null,
+  modelAnswer: "수소 핵융합 반응으로 만들어진 헬륨 원자핵의 질량은 반응에 참여한 양성자와 중성자의 질량을 모두 더한 것보다 작습니다. 질량·에너지 등가 원리에 따라 이렇게 줄어든 질량만큼 에너지가 생성됩니다.",
+  points: [
+    "반응 후 질량이 줄어든다(헬륨 원자핵의 질량이 더 작다).",
+    "줄어든 질량이 에너지로 전환된다.",
+    "질량·에너지 등가 원리를 쓴다."
+  ],
+  concept: "질량과 에너지는 서로 변환될 수 있는 물리량입니다(질량·에너지 등가 원리, 1905년 아인슈타인)."
+}
+];
+
+(function () {
+  "use strict";
+  const CIRCLED = ["①", "②", "③", "④", "⑤"];
+  const PART_ORDER = ["A1", "A2", "A3", "B", "C", "D"];
+  const TEACHERS = ["A", "B", "C", "D"];
+  const TYPES = ["합답형", "개념 이해", "자료 해석", "실험 탐구", "서술형"];
+  const OBJ_TYPES = ["합답형", "개념 이해", "자료 해석", "실험 탐구"];
+  const LETTERS = ["ㄱ", "ㄴ", "ㄷ"];
+  const HAP_ORDER = ["ㄱ", "ㄴ", "ㄷ", "ㄱ, ㄴ", "ㄱ, ㄷ", "ㄴ, ㄷ", "ㄱ, ㄴ, ㄷ"];
+  const SELF = { ok: "맞음", part: "부분", no: "틀림" };
+
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmt = (s) => String(s == null ? "" : s).replace(/\n/g, "<br>")
+    .replace(/&lt;보기&gt;/g, '<span class="nw">&lt;보기&gt;</span>');
+  const plain = (s) => String(s == null ? "" : s).replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+  const teacherOf = (q) => String(q.part || "").charAt(0);
+  const isEssay = (q) => q.type === "서술형";
+  const isHap = (q) => q.type === "합답형";
+  const bogiLetter = (b) => ((String(b && b.text).match(/^\s*([ㄱ-ㅎ])\./) || [])[1] || "");
+  const bogiBody = (b) => String(b && b.text).replace(/^\s*[ㄱ-ㅎ]\.\s*/, "");
+  const setOf = (choice) => new Set(String(choice).match(/[ㄱㄴㄷ]/g) || []);
+  const sameSet = (a, b) => a.size === b.size && [...a].every((x) => b.has(x));
+  const okSet = (q) => new Set(q.bogi.filter((b) => b.ok).map(bogiLetter));
+  const pct = (a, n) => (n ? Math.round((a / n) * 100) : 0);
+
+  const USING_SAMPLE = QUESTIONS.length === 0;
+  const DATA = USING_SAMPLE ? SAMPLE_QUESTIONS : QUESTIONS;
+  const BY_ID = new Map(DATA.map((q) => [q.id, q]));
+  const CORE_LIST = (!USING_SAMPLE && typeof CORE_IDS !== "undefined" && Array.isArray(CORE_IDS)) ? CORE_IDS : [];
+  const CORE = new Set(CORE_LIST);
+  const isCore = (q) => CORE.has(q.id);
+
+  /* ── 문항 점검 ── */
+  function checkMaterial(m, tag, warn) {
+    if (m == null) return;
+    (Array.isArray(m) ? m : [m]).forEach((x) => {
+      if (!x || !x.kind) { warn(tag, "material에 kind가 없습니다"); return; }
+      if (x.kind === "text") { if (!x.text) warn(tag, "text 자료에 text가 없습니다"); }
+      else if (x.kind === "list") { if (!Array.isArray(x.items) || !x.items.length) warn(tag, "list 자료에 items가 없습니다"); }
+      else if (x.kind === "table") {
+        if (!Array.isArray(x.head) || !Array.isArray(x.rows)) warn(tag, "table 자료에는 head와 rows가 있어야 합니다");
+        else x.rows.forEach((r, k) => { if (!Array.isArray(r) || r.length !== x.head.length) warn(tag, `표 ${k + 1}번째 줄의 칸 수가 머리글과 다릅니다`); });
+      }
+      else if (x.kind === "svg") {
+        const s = String(x.svg || "").trim();
+        if (!/^<svg[\s>]/.test(s)) warn(tag, "svg 자료는 <svg 로 시작해야 합니다");
+        else {
+          const open = s.match(/^<svg[^>]*>/)[0];
+          if (!/viewBox=/.test(open)) warn(tag, "svg에 viewBox가 없습니다");
+          if (/\s(width|height)=/.test(open)) warn(tag, "svg 맨 바깥 태그에는 width·height를 적지 않습니다");
+        }
+      }
+      else warn(tag, `material kind를 확인하세요: ${x.kind}`);
+    });
+  }
+  function validate(list) {
+    const W = [];
+    const warn = (tag, msg) => W.push(`[문항 점검] ${tag}: ${msg}`);
+    const seen = new Set();
+    list.forEach((q, i) => {
+      const tag = q && q.id ? q.id : `배열 ${i + 1}번째`;
+      if (!q || typeof q !== "object") { warn(tag, "문항 형식이 아닙니다"); return; }
+      if (!q.id) warn(tag, "id가 없습니다");
+      else {
+        if (seen.has(q.id)) warn(tag, "id가 겹칩니다");
+        seen.add(q.id);
+        if (!/^(A1|A2|A3|B|C|D)-\d{2}$/.test(q.id)) warn(tag, 'id는 "A1-01"처럼 씁니다');
+        else if (q.id.split("-")[0] !== q.part) warn(tag, "id 앞부분과 part가 다릅니다");
+      }
+      if (!PART_ORDER.includes(q.part)) warn(tag, "part는 A1·A2·A3·B·C·D 중 하나입니다");
+      if (!q.section) warn(tag, "section(소단원 이름)이 없습니다");
+      if (!TYPES.includes(q.type)) warn(tag, `type을 확인하세요: ${q.type}`);
+      if (!q.question) warn(tag, "question이 없습니다");
+      if (!q.concept) warn(tag, "concept(핵심 개념)이 없습니다");
+      checkMaterial(q.material, tag, warn);
+      if (isEssay(q)) {
+        if (!q.modelAnswer) warn(tag, "modelAnswer(모범 답안)가 없습니다");
+        if (!Array.isArray(q.points) || !q.points.length) warn(tag, "points(채점 요소)가 없습니다");
+        if (q.choices) warn(tag, "서술형에는 choices를 쓰지 않습니다");
+        return;
+      }
+      const fiveOk = Array.isArray(q.choices) && q.choices.length === 5;
+      if (!fiveOk) warn(tag, "선지가 5개가 아닙니다");
+      if (!(Number.isInteger(q.answer) && q.answer >= 1 && q.answer <= 5)) warn(tag, "answer(1~5)를 확인하세요");
+      if (isHap(q)) {
+        if (!Array.isArray(q.bogi) || q.bogi.length !== 3) { warn(tag, "합답형 보기는 3개(ㄱ, ㄴ, ㄷ)입니다"); return; }
+        q.bogi.forEach((b, k) => {
+          if (bogiLetter(b) !== LETTERS[k]) warn(tag, `보기 ${k + 1}번째는 "${LETTERS[k]}. "으로 시작해야 합니다`);
+          if (typeof b.ok !== "boolean") warn(tag, `보기 ${LETTERS[k]}의 ok는 true 또는 false입니다`);
+          if (!b.why) warn(tag, `보기 ${LETTERS[k]}의 why(해설)가 없습니다`);
+        });
+        if (q.wrong) warn(tag, "합답형에는 wrong을 쓰지 않습니다(보기별 why를 씁니다)");
+        if (fiveOk) {
+          const keys = q.choices.map((c) => LETTERS.filter((l) => setOf(c).has(l)).join(", "));
+          q.choices.forEach((c, k) => { if (String(c).trim() !== keys[k]) warn(tag, `선지 ${CIRCLED[k]}는 "${keys[k] || "ㄱ"}"처럼 씁니다`); });
+          const idx = keys.map((k) => HAP_ORDER.indexOf(k));
+          if (idx.some((v, k) => v < 0 || (k > 0 && v <= idx[k - 1]))) warn(tag, "합답형 선지는 ㄱ / ㄴ / ㄷ / ㄱ, ㄴ / ㄱ, ㄷ / ㄴ, ㄷ / ㄱ, ㄴ, ㄷ 중 5개를 이 순서대로, 겹치지 않게 씁니다");
+          const C = okSet(q);
+          const hits = q.choices.map((c, k) => (sameSet(setOf(c), C) ? k + 1 : 0)).filter(Boolean);
+          if (hits.length !== 1) warn(tag, "보기의 ok와 맞는 선지가 정확히 하나여야 합니다");
+          else if (hits[0] !== q.answer) warn(tag, `보기의 ok로 보면 정답은 ${CIRCLED[hits[0] - 1]}인데 answer가 ${q.answer}입니다`);
+        }
+      } else {
+        if (!q.explanation) warn(tag, "explanation(정답 해설)이 없습니다");
+        for (let n = 1; n <= 5; n++) if (n !== q.answer && !(q.wrong && q.wrong[n])) warn(tag, `오답 해설이 빠졌습니다: ${n}번`);
+      }
+    });
+    return W;
+  }
+  function validateCore() {
+    const W = [], seen = new Set();
+    CORE_LIST.forEach((id) => {
+      if (!BY_ID.has(id)) W.push(`[문항 점검] CORE_IDS: QUESTIONS에 없는 id입니다: ${id}`);
+      if (seen.has(id)) W.push(`[문항 점검] CORE_IDS: id가 겹칩니다: ${id}`);
+      seen.add(id);
+    });
+    return W;
+  }
+  const WARNINGS = validate(DATA).concat(validateCore());
+  WARNINGS.forEach((w) => console.warn(w));
+  (function summary() {
+    const rows = {};
+    DATA.forEach((q) => {
+      if (!q || !PART_ORDER.includes(q.part)) return;
+      const r = rows[q.part] || (rows[q.part] = { part: q.part, 핵심: 0, 객관식: 0, 서술형: 0, "①": 0, "②": 0, "③": 0, "④": 0, "⑤": 0, 합답형: 0, "개념 이해": 0, "자료 해석": 0, "실험 탐구": 0 });
+      if (isCore(q)) r.핵심++;
+      if (isEssay(q)) { r.서술형++; return; }
+      r.객관식++;
+      if (q.answer >= 1 && q.answer <= 5) r[CIRCLED[q.answer - 1]]++;
+      if (r[q.type] != null) r[q.type]++;
+    });
+    console.info(`[문항 점검] ${USING_SAMPLE ? "견본 문항" : "문항"} ${DATA.length}개 · 핵심 ${CORE.size}개 · 경고 ${WARNINGS.length}개`);
+    if (console.table) console.table(PART_ORDER.filter((p) => rows[p]).map((p) => rows[p]));
+  })();
+
+  /* ── 누적 기록(localStorage) ── */
+  const KEY = STORE_KEY + (USING_SAMPLE ? "-sample" : "");
+  const STORE_OK = (function () {
+    try { localStorage.setItem("__t", "1"); localStorage.removeItem("__t"); return true; } catch (e) { return false; }
+  })();
+  function loadStore() {
+    try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.v === 1 && s.q && Array.isArray(s.runs)) return s; } catch (e) { /* 기록 없음 */ }
+    return { v: 1, runs: [], q: {} };
+  }
+  function saveStore(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); return true; } catch (e) { return false; } }
+  function clearStore() { try { localStorage.removeItem(KEY); } catch (e) { /* 무시 */ } }
+
+  /* ── 상태 ── */
+  const state = {
+    range: null, order: "seq", qset: "core",
+    set: [], pos: 0, log: [], label: "", saved: false, redo: false,
+    tab: "now", nf: { scope: "now", hideFixed: false, teacher: "all" }
+  };
+  const cur = () => state.set[state.pos];
+  const curLog = () => state.log[state.pos];
+  const done = (q, st) => (isEssay(q) ? st.self != null : st.checked);
+  const isRight = (q, st) => (isEssay(q) ? st.self === "ok" : st.sel === q.answer);
+  const allDone = () => state.set.length > 0 && state.set.every((q, i) => done(q, state.log[i]));
+
+  function show(v) {
+    ["start", "quiz", "result"].forEach((k) => $("#" + k + "View").classList.toggle("hidden", k !== v));
+    window.scrollTo(0, 0);
+  }
+  function shuffle(a) {
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+  const teachersAvail = () => TEACHERS.filter((t) => DATA.some((q) => teacherOf(q) === t));
+  const poolOf = (r) => (r === "all" ? DATA.slice() : DATA.filter((q) => teacherOf(q) === r));
+  const rangeLabel = (r) => (r === "all" ? "전체 범위" : (TEACHER_NAMES[r] || r) + " 범위");
+  function countText(qs) {
+    const e = qs.filter(isEssay).length, o = qs.length - e;
+    return [o ? `객관식 ${o}문항` : "", e ? `서술형 ${e}문항` : ""].filter(Boolean).join(" · ");
+  }
+  function misjudged(q, sel) {
+    if (!isHap(q) || !(sel >= 1 && sel <= 5)) return [];
+    const S = setOf(q.choices[sel - 1]);
+    return q.bogi.map((b) => {
+      const L = bogiLetter(b), picked = S.has(L);
+      if (picked === b.ok) return null;
+      return { L, b, note: picked ? `${L}을 옳다고 판단했지만 틀린 보기입니다.` : `${L}은 옳은 보기인데 고르지 않았습니다.` };
+    }).filter(Boolean);
+  }
+
+  /* ── 시작 화면 ── */
+  function renderStart() {
+    $("#kicker").textContent = SUBJECT_KICKER;
+    $("#mainTitle").textContent = SUBJECT_TITLE;
+    const ts = teachersAvail();
+    if (!state.range || (state.range !== "all" && !ts.includes(state.range)) || (state.range === "all" && ts.length < 2)) state.range = ts[0] || "all";
+    const opts = ts.map((t) => {
+      const qs = DATA.filter((q) => teacherOf(q) === t);
+      const parts = PART_ORDER.filter((p) => qs.some((q) => q.part === p));
+      return { key: t, label: TEACHER_NAMES[t] || t, sub: parts.map((p) => PART_NAMES[p] || p).join(" · "), count: countText(qs) };
+    });
+    if (ts.length > 1) opts.push({ key: "all", label: "전체 범위", sub: ts.map((t) => TEACHER_NAMES[t] || t).join(" + "), count: countText(DATA) });
+    $("#rangeOpts").innerHTML = opts.map((o) =>
+      `<button type="button" class="opt" data-range="${o.key}" aria-pressed="${o.key === state.range}"><b>${esc(o.label)}</b><small>${esc(o.sub)}</small><small>${o.count}</small></button>`
+    ).join("");
+    $("#startBtn").disabled = !DATA.length;
+    renderQset();
+
+    const S = loadStore();
+    const hasNotes = state.saved || Object.keys(S.q).some((id) => S.q[id].w > 0 && BY_ID.has(id));
+    $("#notesBtn").disabled = !hasNotes;
+    $("#notesBtn").textContent = hasNotes ? "오답 정리 보기" : "오답 정리 보기 (아직 기록이 없습니다)";
+
+    let notes = "";
+    if (USING_SAMPLE) notes += `<p class="banner sample">지금은 <b>견본 문항</b> ${DATA.length}개가 보입니다. QUESTIONS 배열에 문항을 넣으면 견본은 저절로 사라집니다.</p>`;
+    if (WARNINGS.length) notes += `<p class="banner warn">⚠ 문항 점검 경고 ${WARNINGS.length}개 — 브라우저 콘솔(F12)에서 내용을 확인하세요.</p>`;
+    if (!STORE_OK) notes += `<p class="banner info">이 브라우저에서는 누적 기록을 저장할 수 없습니다. 이번 결과와 이번 회차 오답 정리만 볼 수 있습니다.</p>`;
+    $("#startNotes").innerHTML = notes;
+  }
+  function renderQset() {
+    const pool = poolOf(state.range), core = pool.filter(isCore);
+    $("#qsetField").classList.toggle("hidden", !CORE.size);
+    if (!CORE.size) return;
+    if (!core.length) state.qset = "all";
+    const opts = [
+      { key: "core", label: "핵심 문항", count: core.length ? countText(core) : "이 범위에는 핵심 문항이 없습니다", off: !core.length },
+      { key: "all", label: "전체 문항", count: countText(pool), off: false }
+    ];
+    $("#qsetOpts").innerHTML = opts.map((o) =>
+      `<button type="button" class="opt" data-qset="${o.key}" aria-pressed="${o.key === state.qset}" ${o.off ? "disabled" : ""}><b>${esc(o.label)}</b><small>${esc(o.count)}</small></button>`
+    ).join("");
+  }
+  $("#rangeOpts").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-range]"); if (!b) return;
+    state.range = b.dataset.range;
+    document.querySelectorAll("#rangeOpts .opt").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    renderQset();
+  });
+  $("#qsetOpts").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-qset]"); if (!b || b.disabled) return;
+    state.qset = b.dataset.qset;
+    document.querySelectorAll("#qsetOpts .opt").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  });
+  $("#orderOpts").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-order]"); if (!b) return;
+    state.order = b.dataset.order;
+    document.querySelectorAll("#orderOpts .opt").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  });
+  $("#startBtn").addEventListener("click", () => {
+    let set = poolOf(state.range);
+    const coreOnly = CORE.size > 0 && state.qset === "core" && set.some(isCore);
+    if (coreOnly) set = set.filter(isCore);
+    if (!set.length) return;
+    if (state.order === "shuffle") set = shuffle(set);
+    startRun(set, rangeLabel(state.range) + (coreOnly ? " · 핵심 문항" : ""), false);
+  });
+  $("#notesBtn").addEventListener("click", () => {
+    if (!state.saved) state.nf.scope = "all";
+    openResult("notes");
+  });
+
+  function startRun(set, label, redo) {
+    state.set = set;
+    state.pos = 0;
+    state.log = set.map(() => ({ sel: null, checked: false, text: "", revealed: false, self: null }));
+    state.label = label;
+    state.redo = redo;
+    state.saved = false;
+    state.nf.scope = "now";
+    $("#rangeTitle").textContent = label;
+    show("quiz");
+    render();
+  }
+  function goHome() { renderStart(); show("start"); }
+
+  let homeArm = 0;
+  $("#homeBtn").addEventListener("click", () => {
+    const btn = $("#homeBtn");
+    const inProgress = !state.saved && state.log.some((x) => x.checked || x.revealed || x.self || x.sel != null);
+    if (inProgress && !homeArm) {
+      btn.textContent = "한 번 더 누르면 처음으로";
+      homeArm = setTimeout(() => { homeArm = 0; btn.textContent = "처음으로"; }, 3000);
+      return;
+    }
+    clearTimeout(homeArm); homeArm = 0; btn.textContent = "처음으로";
+    goHome();
+  });
+  $("#homeBtn2").addEventListener("click", goHome);
+
+  /* ── 자료 그리기 ── */
+  let svgSeq = 0;
+  function uniqSvg(svg) {
+    const n = ++svgSeq;
+    return String(svg)
+      .replace(/\bid="([^"]+)"/g, `id="$1__${n}"`)
+      .replace(/url\(#([^)]+)\)/g, `url(#$1__${n})`)
+      .replace(/href="#([^"]+)"/g, `href="#$1__${n}"`);
+  }
+  function labeled(item) {
+    const m = String(item).match(/^\s*(\([가-힣]\)|[ㄱ-ㅎ]\.)\s*([\s\S]*)$/);
+    return m ? `<p><span class="lbl">${m[1]}</span><span>${fmt(m[2])}</span></p>` : `<p>${fmt(item)}</p>`;
+  }
+  function renderOne(m) {
+    if (!m) return "";
+    if (m.kind === "text") return `<div class="mat mat-text"><p>${fmt(m.text)}</p>${m.cite ? `<p class="cite">- ${fmt(m.cite)} -</p>` : ""}</div>`;
+    if (m.kind === "list") return `<div class="mat mat-list">${(m.items || []).map(labeled).join("")}</div>`;
+    if (m.kind === "table") {
+      const head = (m.head || []).map((h) => `<th>${fmt(h)}</th>`).join("");
+      const rows = (m.rows || []).map((r) => `<tr>${(r || []).map((c) => `<td>${fmt(c)}</td>`).join("")}</tr>`).join("");
+      return `<div class="mat mat-table"><div class="tbl-wrap"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>${m.caption ? `<p class="cap">${fmt(m.caption)}</p>` : ""}</div>`;
+    }
+    if (m.kind === "svg") return `<figure class="mat mat-svg">${uniqSvg(m.svg)}${m.caption ? `<figcaption>${fmt(m.caption)}</figcaption>` : ""}</figure>`;
+    return "";
+  }
+  const renderMaterial = (m) => (m == null ? "" : (Array.isArray(m) ? m : [m]).map(renderOne).join(""));
+  const bogiBox = (q) => `<div class="mat mat-bogi"><span class="bogi-tag">보기</span>${q.bogi.map((b) => `<p><span class="lbl">${bogiLetter(b)}.</span><span>${fmt(bogiBody(b))}</span></p>`).join("")}</div>`;
+  function bogiReview(q, sel) {
+    const mis = new Map(misjudged(q, sel).map((m) => [m.L, m.note]));
+    return `<ul class="bogi-review">${q.bogi.map((b) => {
+      const L = bogiLetter(b), note = mis.get(L);
+      return `<li class="${note ? "mis" : ""}"><div><span class="bj ${b.ok ? "t" : "f"}">${b.ok ? "옳음" : "틀림"}</span><b>${L}.</b> ${fmt(bogiBody(b))}</div>` +
+        (note ? `<div class="mis-note">▲ ${note}</div>` : "") + `<p>${fmt(b.why)}</p></li>`;
+    }).join("")}</ul>`;
+  }
+  const conceptBox = (q) => `<section class="concept"><h3>핵심 개념</h3><p>${fmt(q.concept)}</p></section>`;
+  const metaLine = (q) => `<div class="meta"><b>${esc(q.part)}</b> ${esc(PART_NAMES[q.part] || "")} · <b>${esc(q.section)}</b> · ${esc(q.type)}</div>`;
+
+  /* ── 문제 화면 ── */
+  function render() {
+    const q = cur(), total = state.set.length;
+    $("#progressText").textContent = `${state.pos + 1} / ${total}`;
+    $("#bar").style.width = ((state.pos + 1) / total * 100) + "%";
+    const objChecked = state.set.filter((x, i) => !isEssay(x) && state.log[i].checked);
+    const objRight = state.set.filter((x, i) => !isEssay(x) && state.log[i].checked && isRight(x, state.log[i])).length;
+    $("#scoreText").textContent = objChecked.length ? `맞힌 문제 ${objRight} / ${objChecked.length}` : "";
+    $("#qnum").textContent = `문제 ${state.pos + 1}` + (isEssay(q) ? " · 서술형" : "");
+    $("#qtext").innerHTML = fmt(q.question);
+    $("#material").innerHTML = renderMaterial(q.material) + (isHap(q) ? bogiBox(q) : "");
+    renderAnswer();
+    renderNav();
+  }
+
+  function renderAnswer() {
+    const q = cur(), st = curLog(), fb = $("#feedback"), btn = $("#checkBtn");
+    if (isEssay(q)) {
+      $("#answerArea").innerHTML = `<div class="essay"><label class="essay-label" for="essayText">내 답 써 보기 <small>(채점하지 않습니다. 써 보고 모범 답안과 비교합니다.)</small></label>` +
+        `<textarea id="essayText" ${state.saved ? "readonly" : ""}>${esc(st.text)}</textarea></div>`;
+      btn.textContent = "모범 답안 보기";
+      btn.disabled = false;
+      btn.classList.toggle("hidden", st.revealed);
+      if (st.revealed) { fb.innerHTML = essayFeedback(q, st); fb.classList.remove("hidden"); }
+      else { fb.innerHTML = ""; fb.classList.add("hidden"); }
+      return;
+    }
+    $("#answerArea").innerHTML = `<div class="choices">${q.choices.map((c, i) => {
+      const n = i + 1;
+      let cls = "choice", mark = "";
+      if (st.checked) {
+        if (n === q.answer) { cls += " correct"; mark = "정답"; }
+        else if (n === st.sel) { cls += " miss"; mark = "내 답"; }
+      }
+      return `<button type="button" class="${cls}" data-n="${n}" aria-pressed="${st.sel === n}" ${st.checked ? "disabled" : ""}>` +
+        `<span class="no">${CIRCLED[i]}</span><span>${fmt(c)}</span>${mark ? `<span class="mark">${mark}</span>` : ""}</button>`;
+    }).join("")}</div>`;
+    btn.textContent = "정답 확인";
+    btn.disabled = st.checked || st.sel == null;
+    btn.classList.toggle("hidden", st.checked);
+    if (st.checked) { fb.innerHTML = objFeedback(q, st); fb.classList.remove("hidden"); }
+    else { fb.innerHTML = ""; fb.classList.add("hidden"); }
+  }
+
+  function objFeedback(q, st) {
+    const ok = st.sel === q.answer, ansNo = CIRCLED[q.answer - 1];
+    let h = `<div class="result ${ok ? "ok" : "no"}">${ok ? "정답입니다!" : `아쉽습니다. 정답은 ${ansNo}번입니다.`}</div>` + metaLine(q);
+    if (isHap(q)) {
+      h += `<section class="fb"><h3>보기 해설</h3>${bogiReview(q, st.sel)}${q.explanation ? `<p style="margin-top:10px">${fmt(q.explanation)}</p>` : ""}</section>`;
+    } else {
+      h += `<section class="fb"><h3>정답 해설</h3><p class="ans-line">${ansNo} ${fmt(q.choices[q.answer - 1])}</p><p>${fmt(q.explanation)}</p></section>`;
+      const items = [];
+      for (let n = 1; n <= 5; n++) {
+        if (n === q.answer) continue;
+        const mine = n === st.sel;
+        items.push(`<li class="${mine ? "mine" : ""}"><div class="ch"><span class="n">${CIRCLED[n - 1]}</span>${fmt(q.choices[n - 1])}${mine ? `<span class="tag-mine">내가 고른 답</span>` : ""}</div><p>${fmt((q.wrong && q.wrong[n]) || "")}</p></li>`);
+      }
+      h += `<section class="fb"><h3>오답 해설</h3><ul>${items.join("")}</ul></section>`;
+    }
+    return h + conceptBox(q);
+  }
+
+  function essayFeedback(q, st) {
+    const graded = st.self != null;
+    return metaLine(q) +
+      `<section class="fb"><h3>모범 답안</h3><p>${fmt(q.modelAnswer)}</p></section>` +
+      `<section class="fb"><h3>채점 요소</h3><ul class="pts">${(q.points || []).map((p) => `<li>${fmt(p)}</li>`).join("")}</ul></section>` +
+      conceptBox(q) +
+      `<div class="self"><div class="q">${graded ? `스스로 채점: ${SELF[st.self]}` : "채점 요소와 비교해서 내 답을 스스로 채점해 보세요."}</div>` +
+      `<div class="self-btns">${Object.keys(SELF).map((k) => `<button type="button" data-self="${k}" aria-pressed="${st.self === k}" ${state.saved ? "disabled" : ""}>${SELF[k]}</button>`).join("")}</div></div>`;
+  }
+
+  function renderNav() {
+    const total = state.set.length, last = state.pos === total - 1, fin = allDone();
+    $("#prevBtn").disabled = state.pos === 0;
+    const nb = $("#nextBtn");
+    nb.classList.remove("go-result");
+    if (!last) { nb.disabled = false; nb.textContent = "다음 →"; nb.dataset.act = "next"; }
+    else if (fin) { nb.disabled = false; nb.textContent = "결과 보기 →"; nb.dataset.act = "result"; nb.classList.add("go-result"); }
+    else { nb.disabled = true; nb.textContent = "마지막 문제"; nb.dataset.act = ""; }
+    const undone = state.set.reduce((a, q, i) => a + (done(q, state.log[i]) ? 0 : 1), 0);
+    const box = $("#remain");
+    if (fin) box.innerHTML = `<div class="fin"><span>${state.saved ? "결과가 기록되었습니다." : "모든 문제를 풀었습니다."}</span><button type="button" data-act="result">결과 보기</button></div>`;
+    else if (last) box.innerHTML = `<div class="todo"><span>아직 끝내지 않은 문제가 ${undone}개 있습니다.</span><button type="button" data-act="jump">그 문제로 가기</button></div>`;
+    else box.innerHTML = "";
+  }
+
+  function choose(n) {
+    const q = cur(), st = curLog();
+    if (isEssay(q) || st.checked) return;
+    st.sel = n;
+    renderAnswer();
+  }
+  function check() {
+    const q = cur(), st = curLog();
+    if (isEssay(q)) { if (st.revealed) return; st.revealed = true; }
+    else { if (st.checked || st.sel == null) return; st.checked = true; }
+    render();
+    const fb = $("#feedback");
+    if (fb.getBoundingClientRect().top > window.innerHeight * 0.7) fb.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function selfGrade(v) {
+    const st = curLog();
+    if (state.saved || !st.revealed) return;
+    st.self = v;
+    renderAnswer();
+    renderNav();
+  }
+  function go(d) {
+    const p = state.pos + d;
+    if (p < 0 || p >= state.set.length) return;
+    state.pos = p;
+    render();
+    if ($("#card").getBoundingClientRect().top < 0) window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function next() {
+    if (state.pos < state.set.length - 1) go(1);
+    else if (allDone()) openResult("now");
+  }
+
+  $("#answerArea").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-n]"); if (b) choose(Number(b.dataset.n));
+  });
+  $("#answerArea").addEventListener("input", (e) => {
+    if (e.target.id === "essayText") curLog().text = e.target.value;
+  });
+  $("#feedback").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-self]"); if (b) selfGrade(b.dataset.self);
+  });
+  $("#checkBtn").addEventListener("click", check);
+  $("#prevBtn").addEventListener("click", () => go(-1));
+  $("#nextBtn").addEventListener("click", (e) => {
+    const act = e.currentTarget.dataset.act;
+    if (act === "next") go(1); else if (act === "result") openResult("now");
+  });
+  $("#remain").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-act]"); if (!b) return;
+    if (b.dataset.act === "result") openResult("now");
+    else if (b.dataset.act === "jump") {
+      const i = state.set.findIndex((q, k) => !done(q, state.log[k]));
+      if (i >= 0) { state.pos = i; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if ($("#quizView").classList.contains("hidden")) return;
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const tg = e.target;
+    if (tg && (tg.tagName === "TEXTAREA" || tg.tagName === "INPUT")) return;
+    const q = cur(), st = curLog();
+    if (e.key >= "1" && e.key <= "5") { choose(Number(e.key)); }
+    else if (e.key === "Enter") {
+      if (isEssay(q)) { if (!st.revealed) check(); else if (st.self != null) next(); }
+      else if (st.checked) next(); else check();
+      e.preventDefault();
+    }
+    else if (e.key === "ArrowLeft") go(-1);
+    else if (e.key === "ArrowRight") go(1);
+  });
+
+  /* ── 결과 기록 ── */
+  function recordRun() {
+    const S = loadStore();
+    let obj = 0, ok = 0;
+    const essay = { ok: 0, part: 0, no: 0 }, byPart = {};
+    state.set.forEach((q, i) => {
+      const st = state.log[i], right = isRight(q, st);
+      if (isEssay(q)) essay[st.self]++;
+      else {
+        obj++; if (right) ok++;
+        const b = byPart[q.part] || (byPart[q.part] = [0, 0]);
+        b[1]++; if (right) b[0]++;
+      }
+      const r = S.q[q.id] || (S.q[q.id] = { n: 0, w: 0, last: null, sel: null, t: 0 });
+      r.n++; r.last = right;
+      if (!right) { r.w++; r.sel = isEssay(q) ? st.self : st.sel; r.t = Date.now(); }
+    });
+    S.runs.push({ t: Date.now(), label: state.label, redo: state.redo, obj, ok, essay, byPart });
+    if (S.runs.length > 300) S.runs = S.runs.slice(-300);
+    saveStore(S);
+  }
+  function openResult(tab) {
+    if (tab === "now" && !state.saved) {
+      if (!allDone()) return;
+      recordRun();
+      state.saved = true;
+    }
+    if (tab === "now" && !state.saved) tab = "notes";
+    state.tab = tab;
+    show("result");
+    renderResult();
+  }
+
+  /* ── 결과 화면 ── */
+  function renderResult() {
+    const tabs = [["now", "이번 결과"], ["history", "누적 기록"], ["notes", "오답 정리"]];
+    $("#resultTabs").innerHTML = tabs.map(([k, l]) =>
+      `<button type="button" data-tab="${k}" aria-pressed="${state.tab === k}" ${k === "now" && !state.saved ? "disabled" : ""}>${l}</button>`).join("");
+    $("#resultTitle").textContent = state.saved ? `결과 · ${state.label}` : "기록";
+    $("#resultBody").innerHTML = state.tab === "now" ? renderNow() : state.tab === "history" ? renderHistory() : renderNotes();
+  }
+  $("#resultTabs").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-tab]"); if (!b || b.disabled) return;
+    state.tab = b.dataset.tab;
+    renderResult();
+  });
+
+  function bars(items) {
+    if (!items.length) return `<p class="empty">표시할 문항이 없습니다.</p>`;
+    const rates = items.map((it) => (it.n ? it.ok / it.n : null));
+    const valid = rates.filter((r) => r != null);
+    const min = Math.min(...valid), max = Math.max(...valid);
+    const flag = valid.length > 1 && min < max;
+    return `<div class="bars">${items.map((it, k) => {
+      const p = it.n ? pct(it.ok, it.n) : 0, weak = flag && rates[k] === min;
+      return `<div class="bar-row${weak ? " weak" : ""}" title="${esc(it.label)}${it.sub ? " " + esc(it.sub) : ""}: ${it.ok} / ${it.n} (${p}%)">` +
+        `<div class="bar-label">${esc(it.label)}${it.sub ? `<small>${esc(it.sub)}</small>` : ""}${weak ? `<span class="weak-tag">▼ 가장 약함</span>` : ""}</div>` +
+        `<div class="bar-track"><span style="width:${p}%"></span></div>` +
+        `<div class="bar-val">${p}%<small>${it.ok} / ${it.n}</small></div></div>`;
+    }).join("")}</div>`;
+  }
+
+  function renderNow() {
+    const pairs = state.set.map((q, i) => ({ q, st: state.log[i], i }));
+    const obj = pairs.filter((x) => !isEssay(x.q));
+    const ok = obj.filter((x) => isRight(x.q, x.st)).length;
+    const ess = pairs.filter((x) => isEssay(x.q));
+    const ec = { ok: 0, part: 0, no: 0 };
+    ess.forEach((x) => { ec[x.st.self]++; });
+    let h = `<h3>점수</h3><div class="tiles">`;
+    if (obj.length) h += `<div class="tile"><div class="k">객관식</div><div class="v">${ok}<small> / ${obj.length}</small></div><div class="s">정답률 ${pct(ok, obj.length)}%</div></div>`;
+    if (ess.length) h += `<div class="tile"><div class="k">서술형 (스스로 채점)</div><div class="v">${ec.ok}<small> / ${ess.length}</small></div><div class="s">맞음 ${ec.ok} · 부분 ${ec.part} · 틀림 ${ec.no}</div></div>`;
+    h += `</div>`;
+    if (obj.length) {
+      const partItems = PART_ORDER.filter((p) => obj.some((x) => x.q.part === p)).map((p) => {
+        const xs = obj.filter((x) => x.q.part === p);
+        return { label: p, sub: PART_NAMES[p], ok: xs.filter((x) => isRight(x.q, x.st)).length, n: xs.length };
+      });
+      const typeItems = OBJ_TYPES.filter((t) => obj.some((x) => x.q.type === t)).map((t) => {
+        const xs = obj.filter((x) => x.q.type === t);
+        return { label: t, ok: xs.filter((x) => isRight(x.q, x.st)).length, n: xs.length };
+      });
+      h += `<h3>범위별 정답률</h3>${bars(partItems)}<h3>유형별 정답률</h3>${bars(typeItems)}`;
+    }
+    const mis = [];
+    pairs.forEach((x) => misjudged(x.q, x.st.sel).forEach((m) => mis.push({ x, m })));
+    if (pairs.some((x) => isHap(x.q))) {
+      h += `<h3>헷갈린 보기</h3>`;
+      h += mis.length ? `<ul class="mislist">${mis.map(({ x, m }) =>
+        `<li><span class="qref">문제 ${x.i + 1}</span><b>${m.L}.</b> ${fmt(bogiBody(m.b))}<div class="mis-note">▲ ${m.note}</div><p>${fmt(m.b.why)}</p></li>`).join("")}</ul>`
+        : `<p class="empty">헷갈린 보기가 없습니다.</p>`;
+    }
+    const wrongN = pairs.filter((x) => !isRight(x.q, x.st)).length;
+    h += `<div class="btn-row">` +
+      (wrongN ? `<button type="button" class="primary" data-act="retry">틀린 문제만 다시 풀기 (${wrongN}문항)</button>` : "") +
+      (wrongN ? `<button type="button" data-act="notes">오답 정리 보기</button>` : "") +
+      `<button type="button" data-act="review">문제 다시 보기</button></div>`;
+    return h;
+  }
+
+  function renderHistory() {
+    if (!STORE_OK) return `<p class="empty">이 브라우저에서는 누적 기록을 저장할 수 없습니다.</p>`;
+    const S = loadStore();
+    if (!S.runs.length) return `<p class="empty">아직 쌓인 기록이 없습니다. 고른 범위를 끝까지 풀면 1회가 기록됩니다.</p>`;
+    const runs = S.runs;
+    const lastRun = runs[runs.length - 1];
+    const best = Math.max(...runs.filter((r) => r.obj).map((r) => pct(r.ok, r.obj)), 0);
+    let h = `<h3>요약</h3><div class="tiles">` +
+      `<div class="tile"><div class="k">푼 횟수</div><div class="v">${runs.length}<small> 회</small></div><div class="s">이 기기·이 브라우저 기준</div></div>` +
+      `<div class="tile"><div class="k">최근 정답률</div><div class="v">${lastRun.obj ? pct(lastRun.ok, lastRun.obj) : "-"}<small>%</small></div><div class="s">${esc(lastRun.label)}</div></div>` +
+      `<div class="tile"><div class="k">최고 정답률</div><div class="v">${best}<small>%</small></div><div class="s">객관식 기준</div></div></div>`;
+    const shown = runs.slice(-24);
+    const offset = runs.length - shown.length;
+    h += `<h3>회차별 점수 변화</h3><div class="runs">${shown.map((r, k) => {
+      const p = r.obj ? pct(r.ok, r.obj) : 0;
+      const d = new Date(r.t);
+      const when = `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+      return `<div class="run${r.redo ? " redo" : ""}" title="${offset + k + 1}회 · ${when} · ${esc(r.label)} · 객관식 ${r.ok} / ${r.obj} (${p}%)">` +
+        `<span class="pv">${r.obj ? p : "-"}</span><span class="col" style="height:${Math.round(p * 1.25)}px"></span><span class="xl">${offset + k + 1}회</span></div>`;
+    }).join("")}</div><p class="legend-note">막대 높이는 객관식 정답률입니다. 옅은 막대는 '틀린 문제만 다시 풀기' 회차입니다. 막대에 마우스를 올리면 날짜와 범위가 보입니다.</p>`;
+    const agg = {};
+    Object.keys(S.q).forEach((id) => {
+      const q = BY_ID.get(id); if (!q || isEssay(q)) return;
+      const r = S.q[id], a = agg[q.part] || (agg[q.part] = [0, 0]);
+      a[0] += r.n - r.w; a[1] += r.n;
+    });
+    const partItems = PART_ORDER.filter((p) => agg[p]).map((p) => ({ label: p, sub: PART_NAMES[p], ok: agg[p][0], n: agg[p][1] }));
+    h += `<h3>범위별 누적 정답률</h3>${bars(partItems)}`;
+    const many = Object.keys(S.q).filter((id) => BY_ID.has(id) && S.q[id].w >= 2)
+      .sort((a, b) => S.q[b].w - S.q[a].w || S.q[a].n - S.q[b].n).slice(0, 15);
+    h += `<h3>여러 번 틀린 문항</h3>`;
+    h += many.length ? `<ul class="wlist">${many.map((id) => {
+      const q = BY_ID.get(id), r = S.q[id];
+      const text = plain(q.question);
+      return `<li><div class="wtop"><span class="chip">${esc(q.part)}</span>${esc(q.section)} · ${esc(q.type)}${r.last ? ` · <b style="color:var(--ok)">마지막엔 맞힘</b>` : ""}<span class="wcnt">틀림 ${r.w}회 / ${r.n}회</span></div>${esc(text.length > 70 ? text.slice(0, 70) + "…" : text)}</li>`;
+    }).join("")}</ul>` : `<p class="empty">두 번 이상 틀린 문항이 아직 없습니다.</p>`;
+    h += `<div class="btn-row"><button type="button" data-act="notesAll">누적 오답 정리 보기</button><button type="button" class="danger" data-act="clear">기록 지우기</button></div>`;
+    return h;
+  }
+
+  function noteItems() {
+    const nf = state.nf;
+    let items;
+    if (nf.scope === "now") {
+      items = state.set.map((q, i) => ({ q, st: state.log[i], i })).filter((x) => !isRight(x.q, x.st))
+        .map((x) => ({ q: x.q, sel: isEssay(x.q) ? x.st.self : x.st.sel, text: x.st.text, idx: x.i }));
+    } else {
+      const S = loadStore();
+      items = Object.keys(S.q).filter((id) => S.q[id].w > 0 && BY_ID.has(id))
+        .map((id) => ({ q: BY_ID.get(id), sel: S.q[id].sel, w: S.q[id].w, n: S.q[id].n, last: S.q[id].last }));
+      if (nf.hideFixed) items = items.filter((x) => x.last !== true);
+      items.sort((a, b) => b.w - a.w || PART_ORDER.indexOf(a.q.part) - PART_ORDER.indexOf(b.q.part) || a.q.id.localeCompare(b.q.id));
+    }
+    if (nf.teacher !== "all") items = items.filter((x) => teacherOf(x.q) === nf.teacher);
+    return items;
+  }
+
+  function noteBody(x) {
+    const q = x.q;
+    if (isEssay(q)) {
+      return `<div class="ans-pair"><p><b>스스로 채점</b> <span class="mine-ans">${SELF[x.sel] || "-"}</span></p></div>` +
+        (x.text ? `<section class="fb"><h3>내가 쓴 답</h3><p class="mytext">${esc(x.text).replace(/\n/g, "<br>")}</p></section>` : "") +
+        `<section class="fb"><h3>모범 답안</h3><p>${fmt(q.modelAnswer)}</p></section>` +
+        `<section class="fb"><h3>채점 요소</h3><ul class="pts">${(q.points || []).map((p) => `<li>${fmt(p)}</li>`).join("")}</ul></section>`;
+    }
+    const valid = x.sel >= 1 && x.sel <= 5;
+    const pair = `<div class="ans-pair">` +
+      (valid ? `<p><b>내가 고른 답</b> <span class="mine-ans">${CIRCLED[x.sel - 1]} ${fmt(q.choices[x.sel - 1])}</span></p>` : "") +
+      `<p><b>정답</b> <span class="right-ans">${CIRCLED[q.answer - 1]} ${fmt(q.choices[q.answer - 1])}</span></p></div>`;
+    if (isHap(q)) return pair + `<section class="fb"><h3>보기 해설</h3>${bogiReview(q, x.sel)}${q.explanation ? `<p style="margin-top:10px">${fmt(q.explanation)}</p>` : ""}</section>`;
+    return pair +
+      (valid && q.wrong && q.wrong[x.sel] ? `<section class="fb"><h3>내가 고른 답이 틀린 까닭</h3><p>${fmt(q.wrong[x.sel])}</p></section>` : "") +
+      `<section class="fb"><h3>정답 해설</h3><p>${fmt(q.explanation)}</p></section>`;
+  }
+
+  function renderNotes() {
+    const nf = state.nf;
+    if (!state.saved) nf.scope = "all";
+    const ts = teachersAvail();
+    const items = noteItems();
+    const scopeLabel = nf.scope === "now" ? `이번 회차(${state.label})` : "누적 전체";
+    const tLabel = nf.teacher === "all" ? "전체 범위" : rangeLabel(nf.teacher);
+    const d = new Date();
+    let h = `<div class="filters no-print">` +
+      `<button type="button" class="chipbtn" data-scope="now" aria-pressed="${nf.scope === "now"}" ${state.saved ? "" : "disabled"}>이번 회차</button>` +
+      `<button type="button" class="chipbtn" data-scope="all" aria-pressed="${nf.scope === "all"}" ${STORE_OK ? "" : "disabled"}>누적 전체</button>` +
+      (nf.scope === "all" ? `<button type="button" class="chipbtn" data-hide="1" aria-pressed="${nf.hideFixed}">다시 맞힌 문항 숨기기</button>` : "") +
+      `<span class="sep"></span>` +
+      `<button type="button" class="chipbtn" data-t="all" aria-pressed="${nf.teacher === "all"}">전체</button>` +
+      ts.map((t) => `<button type="button" class="chipbtn" data-t="${t}" aria-pressed="${nf.teacher === t}">${t}</button>`).join("") +
+      `<button type="button" class="chipbtn print" data-act="print" ${items.length ? "" : "disabled"}>인쇄</button></div>`;
+    h += `<div class="print-only"><b>${esc(SUBJECT_TITLE)} · 오답 정리</b> — ${esc(scopeLabel)} · ${esc(tLabel)} · ${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}.</div>`;
+    h += `<p class="ncount">${esc(scopeLabel)} · ${esc(tLabel)} · 오답 ${items.length}문항</p>`;
+    if (!items.length) {
+      h += `<p class="empty" style="margin-top:12px">${nf.scope === "now" ? "이번 회차에서 틀린 문제가 없습니다." : "조건에 맞는 오답이 없습니다."}</p>`;
+      return h;
+    }
+    h += items.map((x) => {
+      const q = x.q;
+      const right = nf.scope === "now"
+        ? `<span class="cnt">문제 ${x.idx + 1}</span>`
+        : `${x.last ? `<span class="fixed">✓ 다시 맞힘</span>` : ""}<span class="cnt">틀림 ${x.w}회 / ${x.n}회</span>`;
+      return `<article class="note"><div class="note-head"><span class="chip">${esc(q.part)}</span>${esc(PART_NAMES[q.part] || "")} · ${esc(q.section)} · ${esc(q.type)}${right}</div>` +
+        `<p class="note-q">${fmt(q.question)}</p>${renderMaterial(q.material)}${noteBody(x)}${conceptBox(q)}</article>`;
+    }).join("");
+    return h;
+  }
+
+  let clearArm = 0;
+  $("#resultBody").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b || b.disabled) return;
+    const nf = state.nf;
+    if (b.dataset.scope) { nf.scope = b.dataset.scope; renderResult(); return; }
+    if (b.dataset.hide) { nf.hideFixed = !nf.hideFixed; renderResult(); return; }
+    if (b.dataset.t) { nf.teacher = b.dataset.t; renderResult(); return; }
+    const act = b.dataset.act;
+    if (act === "print") window.print();
+    else if (act === "notes") { nf.scope = "now"; state.tab = "notes"; renderResult(); window.scrollTo(0, 0); }
+    else if (act === "notesAll") { nf.scope = "all"; state.tab = "notes"; renderResult(); window.scrollTo(0, 0); }
+    else if (act === "review") { state.pos = 0; $("#rangeTitle").textContent = state.label; show("quiz"); render(); }
+    else if (act === "retry") {
+      let set = state.set.filter((q, i) => !isRight(q, state.log[i]));
+      if (state.order === "shuffle") set = shuffle(set);
+      startRun(set, "틀린 문제 다시 풀기", true);
+    }
+    else if (act === "clear") {
+      if (!clearArm) {
+        b.classList.add("armed");
+        b.textContent = "한 번 더 누르면 모든 기록이 지워집니다";
+        clearArm = setTimeout(() => { clearArm = 0; if (state.tab === "history") renderResult(); }, 4000);
+        return;
+      }
+      clearTimeout(clearArm); clearArm = 0;
+      clearStore();
+      renderResult();
+    }
+  });
+
+  renderStart();
+  show("start");
+})();
+</script>
+</body>
+</html>
